@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demos — Alder Web Studio</title>
+<meta name="description" content="Try the templates in your browser before you buy: Alder Clinic, Four Seed Farm, and two one-page sites. Real pages, hosted free on GitHub Pages.">
+<meta name="theme-color" content="#0f3f45">
+<meta property="og:title" content="Live demos — Alder Web Studio">
+<meta property="og:description" content="Click through the templates before you buy. Alder Clinic (14 pages), Four Seed Farm (3D scroll fruit), and two one-page sites.">
+<style>
+  :root{
+    --paper:#f7f5ef; --card:#fffdf8; --ink:#16211f; --muted:#5c6763; --line:#e0dbce;
+    --deep:#0f3f45; --peach:#f0ab84; --peach-ink:#7a3f1d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+  .brand i{display:block;width:22px;height:22px;border-radius:50%;background:var(--deep);position:relative}
+  .brand i::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--peach);border-left-color:transparent;border-right-color:transparent}
+  .top nav{display:flex;gap:18px;align-items:center;font-size:14px}
+  .top nav a{text-decoration:none;color:var(--muted)}
+  .top nav a:hover{color:var(--ink)}
+  main{padding:54px 0 24px}
+  .intro h1{font:600 clamp(30px,5vw,46px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 14px;max-width:16em}
+  .intro p{max-width:44em;color:var(--muted);margin:0 0 10px;font-size:17px}
+  .intro p b{color:var(--ink);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;margin:38px 0 12px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+  .shot{display:block;background:#e9e5da;line-height:0}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .shots2{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+  .shots2 img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .kicker{margin:0 0 4px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--peach-ink);font-weight:700}
+  .card h2{font:600 25px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0 0 6px}
+  .meta{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+  .card p{margin:0 0 12px;font-size:15.5px}
+  .card p.note{font-size:13.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:11px;margin-bottom:18px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 17px;border-radius:999px;font-weight:650;font-size:14.5px;text-decoration:none;border:1px solid var(--deep);background:var(--deep);color:#fff;transition:opacity .15s ease,transform .15s ease}
+  .btn:hover{opacity:.9;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--deep)}
+  .btn.ghost:hover{background:#0f3f4510}
+  .btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+  .price{margin:13px 0 0;font-size:13px;color:var(--muted)}
+  .notyet{margin:13px 0 0;font-size:13px;color:var(--muted)}
+  .notyet a{color:var(--deep)}
+  .sun-tag{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .sun-tag a{font-size:13.5px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;font-size:13.5px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+  footer a{color:var(--deep)}
+  @media(max-width:640px){main{padding-top:36px}.actions .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><i aria-hidden="true"></i>Alder Web Studio</a>
+    <nav aria-label="Site">
+      <a href="https://4489893216993.gumroad.com/?utm_source=demo&amp;utm_medium=hub&amp;utm_campaign=hub_store" target="_blank" rel="noopener">Gumroad store</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Click through the templates before you buy.</h1>
+    <p>Everything on this page is a working site, not a video. Each demo runs from GitHub Pages with the same files as the template, apart from the buyer-only extras: the admin screen, the Google Sheets CMS and the guide for Alder Clinic.</p>
+    <p>Inside each demo, a small <b>Get Template</b> button sits in the bottom-right corner and goes straight to the Gumroad page. Prices there are the launch price, and both paid templates come with a 30-day money-back guarantee.</p>
+  </section>
+
+  <div class="grid">
+
+    <article class="card">
+      <a class="shot" href="alder-clinic/" aria-label="Open the Alder Clinic live demo">
+        <img src="assets/clinic-card.jpg" width="720" height="450" alt="Alder Clinic homepage: 'We listen first, then find what hurts, together.' over a photo of a sunlit clinic lobby.">
+      </a>
+      <div class="body">
+        <p class="kicker">Clinic website template</p>
+        <h2>Alder Clinic</h2>
+        <p class="meta">14 pages · plain HTML, CSS and JS · no build step</p>
+        <p>Orthopedics, spine and neurosurgery, rehab medicine and internal medicine under one roof. Try the four-step booking form, the weekly doctor timetable, the body-part finder and the self-pay price table in USD.</p>
+        <p class="note">Only in the $39 zip: the admin screen for appointment requests, the Google Sheets CMS template, the buyer's guide and the commercial license.</p>
+        <div class="actions">
+          <a class="btn" href="alder-clinic/">Open live demo</a>
+          <a class="btn ghost" href="https://4489893216993.gumroad.com/l/alder-clinic-template?utm_source=demo&amp;utm_medium=hub&amp;utm_campaign=alder" target="_blank" rel="noopener">Get Template ($39)</a>
+        </div>
+        <p class="price">$39 launch price, regularly $79. First 5 sales.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="four-seed-farm/" aria-label="Open the Four Seed Farm live demo">
+        <img src="assets/farm-card.jpg" width="720" height="450" alt="Four Seed Farm homepage: big pink title over 3D strawberries, a tomato, a peach and an apple on dark green." loading="lazy">
+      </a>
+      <div class="body">
+        <p class="kicker">3D fruit farm homepage</p>
+        <h2>Four Seed Farm</h2>
+        <p class="meta">1 page · 4 fruits · 3.3 MB · scroll-driven 3D</p>
+        <p>Scroll to a fruit and it rolls in, spins, then splits in half. Strawberry, tomato, peach and apple, each on its own background color, followed by a 12-month harvest wheel and price cards.</p>
+        <p class="note">In the $39 zip: the full site folder, the buyer's guide for editing names, colors and seasons, and the commercial license.</p>
+        <div class="actions">
+          <a class="btn" href="four-seed-farm/">Open live demo</a>
+          <a class="btn ghost" href="https://4489893216993.gumroad.com/l/four-seed-farm-3d?utm_source=demo&amp;utm_medium=hub&amp;utm_campaign=four_seed_farm" target="_blank" rel="noopener">Get Template ($39)</a>
+        </div>
+        <p class="price">$39 launch price, regularly $69. First 5 sales.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shots2">
+        <a href="sunridge-warmth/sunridge-farm.html" aria-label="Open the Sunridge Farm demo"><img src="assets/sunridge-card.jpg" width="720" height="450" alt="Sunridge Farm page: 'Worth the wait: one great apple.' beside an illustration of two apples and orchard hills." loading="lazy"></a>
+        <a href="sunridge-warmth/warmth-studio.html" aria-label="Open the Warmth Studio demo"><img src="assets/warmth-card.jpg" width="720" height="450" alt="Warmth Studio page: 'We shape clay, and share a slow cup.' beside a shelf of pottery." loading="lazy"></a>
+      </div>
+      <div class="body">
+        <p class="kicker">Two one-page templates</p>
+        <h2>Sunridge &amp; Warmth</h2>
+        <p class="meta">2 single-file pages · farm + studio · mobile-first</p>
+        <p>Sunridge Farm is a Hudson Valley apple orchard with a gift-box shop and picking days. Warmth Studio is a pottery shop and café that runs one-day clay classes. Change the words and colors in a text editor and each file is ready to host.</p>
+        <div class="actions">
+          <a class="btn sm" href="sunridge-warmth/sunridge-farm.html">Sunridge Farm demo</a>
+          <a class="btn sm ghost" href="sunridge-warmth/warmth-studio.html">Warmth Studio demo</a>
+        </div>
+        <p class="notyet">Not on Gumroad yet. <a href="https://4489893216993.gumroad.com/?utm_source=demo&amp;utm_medium=hub&amp;utm_campaign=sunridge_warmth" target="_blank" rel="noopener">See the other templates in the store</a>.</p>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Every demo on this site is fictional: names, addresses, hours and prices are placeholders. Demo pages are hosted on GitHub Pages.</span>
+    <span><a href="https://4489893216993.gumroad.com/?utm_source=demo&amp;utm_medium=hub&amp;utm_campaign=hub_store_footer" target="_blank" rel="noopener">Alder Web Studio on Gumroad</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

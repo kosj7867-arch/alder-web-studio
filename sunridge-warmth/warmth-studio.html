@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warmth Studio — Pottery &amp; Café | One-Day Clay Classes in Old Town</title>
+<meta name="description" content="A small pottery studio and café down a lane in Old Town. Beginners finish a one-of-a-kind piece in 90 minutes. Classes, menu, hours, directions and FAQ — all on one page. Sample landing page template.">
+<meta name="theme-color" content="#B45F3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+<!--
+  WARMTH STUDIO — one-page landing template (English, mobile-first)
+  Farm & Studio Landing Page Template Pack · 02-local-studio-en.html
+
+  HOW TO EDIT IN 3 MINUTES
+  1. Text: find "Warmth Studio" / "Sample" and type over it.
+  2. Colors: change the values in :root { ... } below.
+  3. Links: search for "REPLACE" and paste your own booking / phone / map links,
+     then delete the data-demo-link attribute on that element.
+  Full guide: README-EN.md
+-->
+<style>
+/* =========================================================
+   Warmth Studio — local studio & café booking page
+   Mobile-first / single HTML file / inline CSS · SVG · JS
+   Fonts: Cormorant Garamond, DM Sans (SIL Open Font License 1.1)
+   ========================================================= */
+:root{
+  --cream:#FBF6EF;
+  --cream-2:#F4EBDF;
+  --cream-3:#EADCCB;
+  --ink:#2B2520;
+  --ink-soft:#4B423A;
+  --muted:#7D7167;
+  --clay:#B45F3E;
+  --clay-dark:#8D452A;
+  --clay-soft:#F0D9CB;
+  --sage:#74806A;
+  --sage-soft:#E3E7DC;
+  --gold:#D9AE64;
+  --line:rgba(43,37,32,.12);
+  --line-strong:rgba(43,37,32,.24);
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,5.5vw,24px);
+  --section-y:clamp(60px,10vw,112px);
+  --radius:18px;
+  --shadow:0 24px 50px -28px rgba(64,40,24,.38);
+  --shadow-sm:0 10px 24px -16px rgba(64,40,24,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.62;letter-spacing:-.003em;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p,figure,blockquote,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+::selection{background:var(--clay);color:#fff}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
+
+.skip-link{position:absolute;left:-9999px;top:0;z-index:300;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 8px 0}
+.skip-link:focus{left:0;top:0}
+
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- Shared type ---------- */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.73rem;font-weight:600;letter-spacing:.16em;color:var(--clay);text-transform:uppercase}
+.kicker::before{content:"";width:18px;height:1.5px;background:currentColor;border-radius:2px}
+.kicker.light{color:#F7E3D3}
+h2.sec-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.9rem,4.8vw,2.95rem);line-height:1.08;letter-spacing:-.015em;margin-top:12px;text-wrap:balance;
+}
+.sec-lead{margin-top:14px;font-size:.98rem;line-height:1.65;color:var(--muted);max-width:34em}
+section{scroll-margin-top:70px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:13px 22px;border-radius:999px;border:1px solid transparent;
+  font-size:.93rem;font-weight:600;letter-spacing:-.005em;cursor:pointer;text-align:center;white-space:nowrap;
+  transition:transform .18s ease,box-shadow .22s ease,background .22s ease,color .22s ease,border-color .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn-clay{background:var(--clay);color:#fff;box-shadow:0 12px 26px -16px rgba(141,69,42,.85)}
+.btn-clay:hover{background:var(--clay-dark)}
+.btn-ink{background:var(--ink);color:var(--cream);box-shadow:0 10px 22px -14px rgba(43,37,32,.6)}
+.btn-ink:hover{background:#3D352E}
+.btn-cream{background:var(--cream);color:var(--ink);box-shadow:0 10px 22px -14px rgba(43,37,32,.4)}
+.btn-cream:hover{background:#fff}
+.btn-ghost{border-color:var(--line-strong);background:transparent;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(43,37,32,.04)}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:120;
+  background:rgba(251,246,239,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .25s ease,background .25s ease;
+}
+.site-header.is-scrolled{border-color:var(--line);background:rgba(251,246,239,.97)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:none}
+.brand-mark{width:30px;height:30px;flex:none;color:var(--clay)}
+.brand-name{display:flex;flex-direction:column;line-height:1.08}
+.brand-name strong{font-family:var(--serif);font-weight:700;font-size:1.26rem;letter-spacing:.005em}
+.brand-name small{font-size:.55rem;letter-spacing:.22em;color:var(--muted);margin-top:3px}
+.site-nav{display:none}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-reserve{min-height:40px;padding:8px 16px;font-size:.84rem;border-radius:999px;background:var(--ink);color:var(--cream);display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.header-reserve:hover{background:var(--clay)}
+.nav-toggle{display:inline-flex;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.nav-toggle svg{width:16px;height:16px}
+.nav-toggle .ico-close{display:none}
+.site-header.nav-open .nav-toggle .ico-menu{display:none}
+.site-header.nav-open .nav-toggle .ico-close{display:block}
+.mobile-nav{
+  display:none;position:absolute;left:0;right:0;top:100%;
+  background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:6px var(--pad) 18px;box-shadow:0 24px 36px -26px rgba(43,37,32,.5);
+}
+.site-header.nav-open .mobile-nav{display:block}
+.mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);font-size:.96rem;font-weight:500}
+.mobile-nav a span{color:var(--muted);font-size:.74rem;letter-spacing:.08em}
+.mobile-nav a.btn{width:100%;margin-top:14px;padding:13px 22px;border-bottom:0;justify-content:center;gap:8px;font-weight:600;color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding-top:clamp(24px,5vw,44px);padding-bottom:clamp(36px,7vw,72px)}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(520px 380px at 88% 6%,rgba(217,174,100,.2),transparent 68%),
+    radial-gradient(480px 420px at 0% 92%,rgba(180,95,62,.1),transparent 70%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(26px,5vw,56px);align-items:center}
+.hero-copy .kicker{margin-bottom:16px}
+.hero-copy h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.6rem,9.4vw,4.9rem);line-height:1.02;letter-spacing:-.02em;text-wrap:balance;
+}
+.hero-copy h1 em{font-style:italic;color:var(--clay);position:relative;white-space:nowrap}
+.hero-copy h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.12em;background:var(--gold);opacity:.42;border-radius:4px;z-index:-1}
+.hero-copy .lead{margin-top:18px;font-size:clamp(.98rem,2.6vw,1.06rem);line-height:1.68;color:var(--ink-soft);max-width:31em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-actions .btn{flex:1 1 150px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-chips li{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ink-soft);background:rgba(255,255,255,.72);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.hero-chips svg{width:14px;height:14px;color:var(--clay);flex:none}
+.hero-art{position:relative}
+.hero-art-frame{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#F1E3D2}
+.hero-art-frame svg{width:100%;height:auto}
+.hero-badge{
+  position:absolute;right:14px;top:-14px;width:92px;height:92px;border-radius:50%;
+  background:var(--clay);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;font-size:.57rem;letter-spacing:.12em;line-height:1.35;box-shadow:var(--shadow-sm);
+  transform:rotate(8deg);font-weight:600;
+}
+.hero-badge strong{font-family:var(--serif);font-size:1.45rem;letter-spacing:0;line-height:1;margin-bottom:3px;font-weight:700}
+
+/* ---------- Sections ---------- */
+.section{padding-block:var(--section-y)}
+.sec-head{margin-bottom:clamp(26px,5vw,48px)}
+
+/* ---------- Why (3 points) ---------- */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.why-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px 24px;box-shadow:0 14px 30px -26px rgba(64,40,24,.35)}
+.why-card .num{position:absolute;right:20px;top:18px;font-family:var(--serif);font-weight:700;font-size:2.3rem;line-height:1;color:var(--clay-soft)}
+.why-card .why-icon{width:46px;height:46px;border-radius:14px;background:var(--cream-2);color:var(--clay);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.why-card .why-icon svg{width:24px;height:24px}
+.why-card h3{font-family:var(--serif);font-weight:700;font-size:1.32rem;letter-spacing:-.005em;margin-bottom:6px}
+.why-card p{font-size:.9rem;color:var(--muted);line-height:1.64}
+
+/* ---------- Classes & menu ---------- */
+.menu{background:var(--cream-2)}
+.menu-wrap{display:grid;grid-template-columns:1fr;gap:16px}
+.menu-panel{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4.5vw,34px);box-shadow:var(--shadow-sm)}
+.menu-panel > h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,3.2vw,1.6rem);display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.menu-panel > h3 svg{width:22px;height:22px;color:var(--clay);flex:none}
+.menu-panel > .panel-sub{font-size:.8rem;color:var(--muted);margin-bottom:18px}
+.class-item{padding:18px 0;border-top:1px dashed var(--line-strong)}
+.class-item:first-of-type{border-top:0;padding-top:6px}
+.class-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.class-row h4{font-family:var(--serif);font-weight:700;font-size:1.2rem;letter-spacing:-.005em}
+.class-row .price{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--clay-dark);white-space:nowrap}
+.class-item p{font-size:.85rem;color:var(--muted);margin-top:4px;line-height:1.6}
+.class-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.class-tags li{font-size:.7rem;color:var(--sage);background:var(--sage-soft);border-radius:999px;padding:4px 10px}
+
+.menu-list{margin-top:2px}
+.menu-list li{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-top:1px dashed var(--line-strong)}
+.menu-list li:first-child{border-top:0}
+.menu-list .name{font-weight:500;font-size:.93rem}
+.menu-list .dots{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px);min-width:16px}
+.menu-list .price{font-family:var(--serif);font-weight:600;font-size:1.06rem;white-space:nowrap}
+.menu-list .badge{font-size:.62rem;font-weight:600;color:#fff;background:var(--clay);padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:2px;letter-spacing:.04em;text-transform:uppercase}
+.menu-note{margin-top:16px;display:flex;gap:9px;align-items:flex-start;font-size:.78rem;color:var(--muted);background:var(--cream-2);border-radius:12px;padding:12px 14px;line-height:1.55}
+.menu-note svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--clay)}
+.menu-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.menu-cta .btn{flex:1 1 140px;min-height:46px;font-size:.88rem;padding:10px 16px}
+
+/* ---------- Space preview ---------- */
+.space{background:var(--cream)}
+.space-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.space-item{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:var(--cream-3);box-shadow:var(--shadow-sm)}
+.space-item svg{width:100%;height:100%;object-fit:cover}
+.space-item figcaption{position:absolute;left:10px;bottom:10px;background:rgba(251,246,239,.9);backdrop-filter:blur(6px);font-size:.7rem;font-weight:600;letter-spacing:.02em;padding:5px 10px;border-radius:999px;color:var(--ink-soft)}
+
+/* ---------- Visit ---------- */
+.visit{background:var(--cream-2)}
+.visit-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.info-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4.5vw,30px);box-shadow:var(--shadow-sm)}
+.info-list{display:grid;gap:16px}
+.info-list li{display:flex;gap:12px;align-items:flex-start}
+.info-list .ico{width:36px;height:36px;border-radius:10px;background:var(--cream-2);color:var(--clay);display:flex;align-items:center;justify-content:center;flex:none}
+.info-list .ico svg{width:18px;height:18px}
+.info-list strong{display:block;font-size:.82rem;font-weight:600;color:var(--ink);letter-spacing:.01em;margin-bottom:2px}
+.info-list span{display:block;font-size:.88rem;color:var(--ink-soft);line-height:1.55}
+.info-list span small{color:var(--muted);font-size:.78rem}
+.hours-table{width:100%;border-collapse:collapse;margin-top:4px;font-size:.84rem}
+.hours-table th,.hours-table td{text-align:left;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:400}
+.hours-table th{color:var(--muted);width:92px}
+.hours-table tr:last-child th,.hours-table tr:last-child td{border-bottom:0}
+.hours-table .off{color:var(--clay-dark);font-weight:600}
+.info-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.info-actions .btn{flex:1 1 140px;min-height:46px;font-size:.86rem;padding:10px 14px}
+.map-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.map-card svg{width:100%;height:auto;flex:1}
+.map-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.map-foot strong{color:var(--ink);font-weight:600}
+.map-foot .link{color:var(--clay-dark);font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;font-size:.8rem}
+.map-foot .link svg{width:13px;height:13px}
+
+/* ---------- Reserve banner ---------- */
+.reserve{position:relative;background:var(--clay);color:#fff;overflow:hidden;border-radius:26px;padding:clamp(30px,6.4vw,64px) clamp(22px,5vw,56px);width:calc(100% - 2 * var(--pad));max-width:1120px;margin:0 auto var(--section-y);scroll-margin-top:80px}
+.reserve::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+.reserve::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.reserve-inner{position:relative;display:grid;gap:22px}
+.reserve h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.8vw,3rem);line-height:1.05;letter-spacing:-.015em}
+.reserve p{color:rgba(255,255,255,.86);font-size:.94rem;line-height:1.6;max-width:30em;margin-top:10px}
+.reserve-actions{display:flex;flex-wrap:wrap;gap:10px}
+.reserve-actions .btn{flex:1 1 150px}
+.reserve-note{font-size:.76rem;color:rgba(255,255,255,.76);display:flex;align-items:center;gap:7px}
+.reserve-note svg{width:14px;height:14px;flex:none}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--cream);padding-top:0}
+.faq-list{display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
+.faq-item[open]{border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:17px 50px 17px 18px;position:relative;
+  font-size:.94rem;font-weight:600;line-height:1.45;display:flex;gap:10px;align-items:flex-start;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .q{font-family:var(--serif);color:var(--clay);font-weight:700;flex:none}
+.faq-item summary::after{
+  content:"";position:absolute;right:18px;top:50%;width:16px;height:16px;margin-top:-8px;
+  background:
+    linear-gradient(var(--clay),var(--clay)) center/16px 1.6px no-repeat,
+    linear-gradient(var(--clay),var(--clay)) center/1.6px 16px no-repeat;
+  transition:transform .25s ease;
+}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item .faq-a{padding:0 18px 18px 42px;font-size:.88rem;color:var(--muted);line-height:1.65}
+.faq-item .faq-a strong{color:var(--ink-soft);font-weight:600}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--ink);color:rgba(251,246,239,.7);padding:clamp(36px,6vw,56px) 0 calc(28px + env(safe-area-inset-bottom));font-size:.8rem}
+.footer-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:24px;border-bottom:1px solid rgba(251,246,239,.16)}
+.footer-brand{display:inline-flex;align-items:center;gap:9px;color:var(--cream);margin-bottom:10px}
+.footer-brand svg{width:26px;height:26px}
+.footer-brand strong{font-family:var(--serif);font-size:1.25rem}
+.footer-top p{max-width:32em;line-height:1.65;color:rgba(251,246,239,.6)}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.footer-links a{color:rgba(251,246,239,.8);font-size:.82rem}
+.footer-links a:hover{color:#fff}
+.footer-info{margin-top:20px;display:grid;gap:6px;font-size:.72rem;color:rgba(251,246,239,.5);line-height:1.6}
+.footer-info .sample{color:var(--gold)}
+.footer-sns{display:flex;gap:8px;margin-top:14px}
+.footer-sns button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(251,246,239,.25);background:transparent;color:var(--cream);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.footer-sns svg{width:16px;height:16px}
+
+/* ---------- Mobile sticky booking bar ---------- */
+.mobile-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:110;
+  display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,246,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);box-shadow:0 -12px 26px -20px rgba(43,37,32,.4);
+}
+.mobile-bar .btn{flex:1;min-height:48px;font-size:.88rem;padding:10px 12px}
+body{padding-bottom:76px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);z-index:300;
+  max-width:min(92vw,460px);background:var(--ink);color:var(--cream);
+  padding:12px 18px;border-radius:14px;font-size:.8rem;line-height:1.5;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 16px 36px -14px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+/* =========================================================
+   Tablet / desktop (mobile-first upward)
+   ========================================================= */
+@media (min-width:640px){
+  .why-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .why-card{padding:28px 22px}
+  .space-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .reserve-actions .btn{flex:0 0 auto;min-width:190px}
+}
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .mobile-bar{display:none}
+  .toast{bottom:28px}
+  .header-inner{min-height:72px}
+  .nav-toggle{display:none}
+  .site-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px)}
+  .site-nav a{font-size:.86rem;font-weight:500;color:var(--ink-soft);position:relative;padding:4px 0}
+  .site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--clay);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .site-nav a:hover{color:var(--ink)}
+  .site-nav a:hover::after{transform:scaleX(1)}
+  .mobile-nav{display:none !important}
+  .header-reserve{min-height:42px;padding:9px 20px}
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px}
+  .hero-actions .btn{flex:0 0 auto}
+  .hero-actions{gap:10px}
+  .menu-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+  .visit-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+  .reserve-inner{grid-template-columns:1.15fr .85fr;align-items:center;gap:32px}
+  .reserve-actions{justify-content:flex-end}
+  .faq-list{grid-template-columns:1fr;max-width:860px}
+}
+@media (min-width:1080px){
+  .hero-copy h1{font-size:4.6rem}
+  .space-item{aspect-ratio:4/3.4}
+  .space-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+<style>.demo-cta{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;background:#0f3f45;color:#fff;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(9,43,48,.28);letter-spacing:.01em;opacity:.94;transition:transform .15s ease,opacity .15s ease}.demo-cta:hover{opacity:1;transform:translateY(-1px)}.demo-cta:focus-visible{outline:3px solid #f0ab84;outline-offset:2px}@media(max-width:860px){.demo-cta{right:12px;bottom:14px;padding:8px 13px;font-size:12.5px}}</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ Hidden SVG symbols ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="l-logo" viewBox="0 0 32 32">
+      <path d="M16 3c6 5 11 9.5 11 15.5C27 24.5 22 29 16 29S5 24.5 5 18.5C5 12.5 10 8 16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M10.5 19.5c3.5 2.4 7.5 2.4 11 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="16" cy="15" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="l-chat" viewBox="0 0 20 20">
+      <path d="M10 2.5c-4.4 0-8 2.9-8 6.5 0 2 1.1 3.8 2.8 5-.2 1-.8 2.1-1.7 3 1.8-.1 3.5-.7 4.7-1.6.7.2 1.4.2 2.2.2 4.4 0 8-2.9 8-6.6s-3.6-6.5-8-6.5Z" fill="currentColor"/>
+      <circle cx="6.7" cy="9" r="1" fill="#FBF6EF"/><circle cx="10" cy="9" r="1" fill="#FBF6EF"/><circle cx="13.3" cy="9" r="1" fill="#FBF6EF"/>
+    </symbol>
+    <symbol id="l-calendar" viewBox="0 0 20 20">
+      <rect x="3" y="4.4" width="14" height="12.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M3 8.4h14M6.8 2.6v3.4M13.2 2.6v3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="l-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="l-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="l-pin" viewBox="0 0 20 20"><path d="M10 18s6-5.2 6-9.5A6 6 0 0 0 4 8.5C4 12.8 10 18 10 18Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="l-parking" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 14V6.4h2.6a2.2 2.2 0 0 1 0 4.4H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="l-bus" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.5h12M7 15v2M13 15v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="12.2" r=".8" fill="currentColor"/><circle cx="13" cy="12.2" r=".8" fill="currentColor"/></symbol>
+    <symbol id="l-phone" viewBox="0 0 20 20"><path d="M5.2 3.2h2.6l1.3 3.3-1.7 1.3a10 10 0 0 0 4.8 4.8l1.3-1.7 3.3 1.3v2.6c0 .9-.8 1.6-1.7 1.5C8.6 15.7 4.3 11.4 3.7 4.9c-.1-.9.6-1.7 1.5-1.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="l-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="l-insta" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.2" cy="5.8" r=".9" fill="currentColor"/></symbol>
+    <symbol id="l-hands" viewBox="0 0 24 24"><path d="M4 13c2.5-3.5 5-5.5 8-5.5s5.5 2 8 5.5M7 16c2 1.6 4.2 2.4 6.5 2.4S18 17.6 20 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 9.5c1.5-2 3.5-3 5.5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="l-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.4-3.2 2.5-5.2 5.5-5.2s5.1 2 5.5 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 13.8c2.6.1 4.3 1.9 4.6 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="l-tea" viewBox="0 0 24 24"><path d="M5 10h11v5.5A4.5 4.5 0 0 1 11.5 20h-2A4.5 4.5 0 0 1 5 15.5V10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 11.5h1.6a2.4 2.4 0 0 1 0 4.8H16M8 3.5c-1 1.5 1 2.5 0 4M12 3.5c-1 1.5 1 2.5 0 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="l-cup" viewBox="0 0 24 24"><path d="M5 8h12l-1 11H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 5h8M9 11.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ Header ============ -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Warmth Studio home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#l-logo"/></svg>
+      <span class="brand-name">
+        <strong>Warmth Studio</strong>
+        <small>POTTERY &amp; CAFÉ · OLD TOWN</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="#why">Why Us</a>
+      <a href="#menu">Classes &amp; Menu</a>
+      <a href="#space">The Space</a>
+      <a href="#visit">Visit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- REPLACE: booking link (Calendly, Square Appointments, Fresha …) -->
+      <a class="header-reserve" href="#reserve">Reserve</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg class="ico-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="ico-close" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu">
+    <a href="#why">Why Us <span>WHY</span></a>
+    <a href="#menu">Classes &amp; Menu <span>CLASS &amp; MENU</span></a>
+    <a href="#space">The Space <span>SPACE</span></a>
+    <a href="#visit">Visit <span>VISIT</span></a>
+    <a href="#faq">FAQ <span>FAQ</span></a>
+    <a class="btn btn-clay" href="https://book.warmthstudio.example/classes" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md).">Book a Class <svg aria-hidden="true"><use href="#l-arrow"/></svg></a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">Old Town · Pottery &amp; Café</span>
+        <h1 id="hero-title">We shape clay,<br>and share <em>a slow cup</em>.</h1>
+        <p class="lead">Tucked down a lane in Old Town, Warmth Studio is a small pottery workshop and café where first-timers finish a one-of-a-kind piece in 90 minutes. Come for the clay, stay for the warm afternoon.</p>
+        <div class="hero-actions">
+          <!-- REPLACE: booking link + phone/SMS link -->
+          <a class="btn btn-clay" href="https://book.warmthstudio.example/classes" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md).">
+            <svg aria-hidden="true"><use href="#l-calendar"/></svg>
+            Book a Class
+          </a>
+          <a class="btn btn-ink" href="sms:+15550100000" data-demo-link data-demo-msg="Sample phone number — swap in your own number or SMS link (see README-EN.md).">
+            <svg aria-hidden="true"><use href="#l-chat"/></svg>
+            Text Us
+          </a>
+        </div>
+        <ul class="hero-chips" aria-label="Studio highlights">
+          <li><svg aria-hidden="true"><use href="#l-clock"/></svg>Tue–Sun 11:00–20:00</li>
+          <li><svg aria-hidden="true"><use href="#l-pin"/></svg>Kiln Alley, Old Town</li>
+          <li><svg aria-hidden="true"><use href="#l-people"/></svg>6 seats per class</li>
+        </ul>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="hero-art-frame">
+          <!-- Pottery shelf illustration -->
+          <svg viewBox="0 0 560 520" role="img" aria-label="Illustration of a studio shelf holding ceramic vases, plates, a mug and a teapot">
+            <defs>
+              <linearGradient id="l-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EBDD"/><stop offset="1" stop-color="#EED9C4"/></linearGradient>
+              <linearGradient id="l-clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CC7F5C"/><stop offset="1" stop-color="#A8532F"/></linearGradient>
+              <linearGradient id="l-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF7EF"/><stop offset="1" stop-color="#EADBC8"/></linearGradient>
+              <linearGradient id="l-sage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98A48D"/><stop offset="1" stop-color="#6D7A63"/></linearGradient>
+            </defs>
+            <rect width="560" height="520" fill="url(#l-bg)"/>
+            <!-- Window light -->
+            <path d="M60 0 H240 L180 520 H0 Z" fill="#FFF7EA" opacity=".45"/>
+            <circle cx="448" cy="96" r="64" fill="#E9BC7C" opacity=".55"/>
+            <!-- Shelves -->
+            <rect x="36" y="300" width="488" height="14" rx="3" fill="#B98763"/>
+            <rect x="36" y="314" width="488" height="6" fill="#9A6B4A" opacity=".45"/>
+            <rect x="36" y="444" width="488" height="14" rx="3" fill="#B98763"/>
+            <rect x="36" y="458" width="488" height="6" fill="#9A6B4A" opacity=".45"/>
+            <!-- Top shelf: vase, plate, mug -->
+            <g>
+              <path d="M128 300 C116 260 118 226 136 204 C142 196 146 188 146 176 H174 C174 188 178 196 184 204 C202 226 204 260 192 300 Z" fill="url(#l-clay)"/>
+              <rect x="144" y="164" width="32" height="14" rx="5" fill="#8D452A"/>
+              <path d="M140 236 C152 244 168 244 180 236" fill="none" stroke="#F4D8C4" stroke-width="2.4" opacity=".6"/>
+              <path d="M160 164 C160 138 172 118 192 108" fill="none" stroke="#6D7A63" stroke-width="3" stroke-linecap="round"/>
+              <path d="M176 128 C190 112 214 110 230 118 C216 134 192 138 176 128Z" fill="#7F8E74"/>
+              <path d="M162 142 C150 126 128 122 112 128 C124 144 146 150 162 142Z" fill="#96A48A"/>
+              <ellipse cx="272" cy="256" rx="46" ry="46" fill="url(#l-cream)" stroke="#D8C4AC" stroke-width="3"/>
+              <ellipse cx="272" cy="256" rx="28" ry="28" fill="none" stroke="#D9AE64" stroke-width="2.4" opacity=".75"/>
+              <ellipse cx="272" cy="256" rx="12" ry="12" fill="#B45F3E" opacity=".65"/>
+              <path d="M350 232 H420 V282 C420 293 411 300 400 300 H370 C359 300 350 293 350 282 Z" fill="url(#l-sage)"/>
+              <path d="M420 244 H434 C448 244 452 266 436 274 H420" fill="none" stroke="#6D7A63" stroke-width="7" stroke-linecap="round"/>
+              <path d="M366 250 C378 256 392 256 404 250" fill="none" stroke="#E9EFE2" stroke-width="2.4" opacity=".55"/>
+              <path d="M372 218 C368 206 376 198 372 186 M392 218 C388 206 396 198 392 186" fill="none" stroke="#B98763" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <!-- Bottom shelf: bowls, plant, teapot, cup -->
+            <g>
+              <path d="M92 444 C92 422 116 408 146 408 C176 408 200 422 200 444 Z" fill="url(#l-cream)" stroke="#D8C4AC" stroke-width="2.5"/>
+              <path d="M104 426 H188" stroke="#D9AE64" stroke-width="2.2" opacity=".7"/>
+              <path d="M118 408 C118 392 132 382 150 382 C168 382 182 392 182 408 Z" fill="url(#l-clay)" opacity=".92"/>
+              <path d="M100 444 H192" stroke="#C9AE93" stroke-width="3" stroke-linecap="round"/>
+              <path d="M236 444 C230 422 234 406 246 398 H290 C302 406 306 422 300 444 Z" fill="#E4C9AF"/>
+              <path d="M268 398 C264 376 276 358 296 350 C302 372 292 392 268 398Z" fill="#7F8E74"/>
+              <path d="M268 398 C252 384 236 382 222 388 C234 402 252 406 268 398Z" fill="#96A48A"/>
+              <path d="M356 444 C342 430 340 404 354 390 C362 382 374 378 386 378 C398 378 410 382 418 390 C432 404 430 430 416 444 Z" fill="url(#l-clay)"/>
+              <path d="M418 398 C436 392 448 402 442 416 C438 424 428 426 420 422" fill="none" stroke="#8D452A" stroke-width="6" stroke-linecap="round"/>
+              <path d="M386 378 C386 368 392 362 398 360" fill="none" stroke="#8D452A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M354 420 C370 428 398 428 416 420" fill="none" stroke="#F4D8C4" stroke-width="2.4" opacity=".55"/>
+              <path d="M474 412 H510 V436 C510 441 506 444 500 444 H484 C478 444 474 441 474 436 Z" fill="url(#l-cream)" stroke="#D8C4AC" stroke-width="2.4"/>
+              <path d="M510 420 H520 C528 420 528 434 518 434 H510" fill="none" stroke="#C9AE93" stroke-width="4" stroke-linecap="round"/>
+              <path d="M484 402 C480 392 490 386 486 376 M500 402 C496 392 506 386 502 376" fill="none" stroke="#B98763" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <circle cx="512" cy="286" r="10" fill="#D9AE64" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="hero-badge" aria-hidden="true"><strong>90 min</strong>ONE-DAY<br>CLASS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Three reasons ============ -->
+  <section class="section why" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Why Warmth</span>
+        <h2 class="sec-title" id="why-title">Never touched clay before?<br>That's exactly who we built this for.</h2>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="num" aria-hidden="true">01</span>
+          <div class="why-icon"><svg aria-hidden="true"><use href="#l-hands"/></svg></div>
+          <h3>One piece in 90 minutes</h3>
+          <p>Wheel or hand-building — both are fine for a first try. Your teacher sits right beside you, guiding every step from shaping to glaze.</p>
+        </article>
+        <article class="why-card reveal">
+          <span class="num" aria-hidden="true">02</span>
+          <div class="why-icon"><svg aria-hidden="true"><use href="#l-people"/></svg></div>
+          <h3>Six seats, never more</h3>
+          <p>We take just six people per session. Ask everything, go at your own pace — nobody is rushing you out the door.</p>
+        </article>
+        <article class="why-card reveal">
+          <span class="num" aria-hidden="true">03</span>
+          <div class="why-icon"><svg aria-hidden="true"><use href="#l-tea"/></svg></div>
+          <h3>Tea and a slow pause</h3>
+          <p>When class ends, a pot of house-brewed tea and handmade snacks are waiting. Sit a while and admire what you made.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Classes & menu ============ -->
+  <section class="section menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Class &amp; Menu</span>
+        <h2 class="sec-title" id="menu-title">One-day classes<br>and the café menu.</h2>
+        <p class="sec-lead">Please book at least a day ahead. Taking a class? Every drink is $1 off.</p>
+      </div>
+
+      <div class="menu-wrap">
+        <!-- Classes -->
+        <div class="menu-panel reveal">
+          <h3><svg aria-hidden="true"><use href="#l-cup"/></svg>One-Day Classes</h3>
+          <p class="panel-sub">Price includes shaping, glazing and kiln firing.</p>
+
+          <div class="class-item">
+            <div class="class-row">
+              <h4>Hand-Built Plates</h4>
+              <span class="price">$68</span>
+            </div>
+            <p>Roll and shape one or two plates by hand. Imperfect, warm, and entirely yours.</p>
+            <ul class="class-tags"><li>About 2 hrs</li><li>1–2 plates</li><li>Great for beginners</li></ul>
+          </div>
+
+          <div class="class-item">
+            <div class="class-row">
+              <h4>Wheel-Throwing · Mug</h4>
+              <span class="price">$85</span>
+            </div>
+            <p>Make one mug on the spinning wheel. Your teacher stays close to steady your hands.</p>
+            <ul class="class-tags"><li>About 2 hrs</li><li>1 mug</li><li>Wheel experience</li></ul>
+          </div>
+
+          <div class="class-item">
+            <div class="class-row">
+              <h4>Couples Class</h4>
+              <span class="price">$150</span>
+            </div>
+            <p>Sit side by side, make two plates, then share tea and handmade snacks together.</p>
+            <ul class="class-tags"><li>2 people · about 2.5 hrs</li><li>2 plates</li><li>Tea &amp; snacks included</li></ul>
+          </div>
+
+          <div class="menu-note">
+            <svg aria-hidden="true"><use href="#l-info"/></svg>
+            <span>Finished pieces are ready <strong>about two weeks</strong> after kiln firing. Pick up in the studio, or have them shipped ($12).</span>
+          </div>
+          <div class="menu-cta">
+            <a class="btn btn-clay" href="https://book.warmthstudio.example/classes" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md)."><svg aria-hidden="true"><use href="#l-calendar"/></svg>Book a Class</a>
+            <a class="btn btn-ink" href="sms:+15550100000" data-demo-link data-demo-msg="Sample phone number — swap in your own number or SMS link (see README-EN.md)."><svg aria-hidden="true"><use href="#l-chat"/></svg>Text Us</a>
+          </div>
+        </div>
+
+        <!-- Café menu -->
+        <div class="menu-panel reveal">
+          <h3><svg aria-hidden="true"><use href="#l-tea"/></svg>Café Favorites</h3>
+          <p class="panel-sub">Class guests get $1 off drinks · Everything available to go</p>
+          <ul class="menu-list">
+            <li><span class="name">Americano</span><span class="dots" aria-hidden="true"></span><span class="price">$4.00</span></li>
+            <li><span class="name">Café Latte</span><span class="dots" aria-hidden="true"></span><span class="price">$4.50</span></li>
+            <li><span class="name">Date &amp; Ginger Tea <span class="badge">Signature</span></span><span class="dots" aria-hidden="true"></span><span class="price">$5.00</span></li>
+            <li><span class="name">House Lemonade</span><span class="dots" aria-hidden="true"></span><span class="price">$5.50</span></li>
+            <li><span class="name">Handmade Pastries (financier · scones)</span><span class="dots" aria-hidden="true"></span><span class="price">$4.00</span></li>
+            <li><span class="name">Handmade Ceramics</span><span class="dots" aria-hidden="true"></span><span class="price">$18+</span></li>
+          </ul>
+          <div class="menu-note">
+            <svg aria-hidden="true"><use href="#l-info"/></svg>
+            <span>The café is open to everyone — no class booking needed. Groups of 6 or more, please get in touch ahead of time.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Space preview ============ -->
+  <section class="section space" id="space" aria-labelledby="space-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Space</span>
+        <h2 class="sec-title" id="space-title">Take a peek at<br>a day in the studio.</h2>
+      </div>
+      <div class="space-grid">
+        <figure class="space-item reveal">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of hands shaping a bowl on a pottery wheel">
+            <rect width="400" height="400" fill="#EFE1D1"/>
+            <rect x="40" y="40" width="150" height="190" rx="10" fill="#FFF8EC"/>
+            <path d="M40 230 Q115 150 190 230" fill="#F3D9B8" opacity=".7"/>
+            <rect x="0" y="300" width="400" height="100" fill="#D9BE9F"/>
+            <ellipse cx="215" cy="296" rx="128" ry="30" fill="#B98763"/>
+            <ellipse cx="215" cy="288" rx="100" ry="22" fill="#C99B77"/>
+            <path d="M160 288 C160 250 182 226 214 226 C246 226 268 250 268 288 Z" fill="#C97A55"/>
+            <ellipse cx="214" cy="230" rx="46" ry="12" fill="#E0A17F"/>
+            <path d="M154 262 C118 250 96 262 84 286 C102 296 132 292 156 278Z" fill="#E8C4A5"/>
+            <path d="M274 262 C310 250 332 262 344 286 C326 296 296 292 272 278Z" fill="#E8C4A5"/>
+            <circle cx="300" cy="90" r="30" fill="#E9BC7C" opacity=".5"/>
+          </svg>
+          <figcaption>The wheel</figcaption>
+        </figure>
+        <figure class="space-item reveal">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a shelf lined with finished pottery">
+            <rect width="400" height="400" fill="#E7DCCB"/>
+            <rect x="30" y="140" width="340" height="12" rx="3" fill="#A97A58"/>
+            <rect x="30" y="292" width="340" height="12" rx="3" fill="#A97A58"/>
+            <path d="M96 140 C86 108 90 82 108 66 H144 C162 82 166 108 156 140Z" fill="#B45F3E"/>
+            <rect x="114" y="52" width="24" height="14" rx="5" fill="#8D452A"/>
+            <path d="M188 140 C188 116 206 110 222 110 C238 110 256 116 256 140Z" fill="#F2E6D5"/>
+            <rect x="286" y="92" width="58" height="48" rx="8" fill="#74806A"/>
+            <path d="M344 104 H358 C372 104 372 128 356 128 H344" fill="none" stroke="#5E6A54" stroke-width="7" stroke-linecap="round"/>
+            <path d="M82 292 C82 258 108 238 140 238 C172 238 198 258 198 292 Z" fill="#F2E6D5"/>
+            <path d="M124 238 C124 214 142 200 166 200 C190 200 208 214 208 238Z" fill="#D9AE64" opacity=".85"/>
+            <rect x="254" y="236" width="76" height="56" rx="6" fill="#8D452A" opacity=".8"/>
+            <rect x="264" y="222" width="56" height="16" rx="4" fill="#C97A55"/>
+          </svg>
+          <figcaption>Piece shelf</figcaption>
+        </figure>
+        <figure class="space-item reveal">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a teapot and snacks on a table by the window">
+            <rect width="400" height="400" fill="#F2E5D3"/>
+            <rect x="210" y="28" width="160" height="230" rx="100" fill="#FBF1E2"/>
+            <rect x="286" y="28" width="4" height="230" fill="#E1CDB4"/>
+            <rect x="210" y="140" width="160" height="4" fill="#E1CDB4"/>
+            <rect x="0" y="300" width="400" height="100" fill="#C9A17E"/>
+            <rect x="40" y="278" width="320" height="26" rx="6" fill="#F7EEE1"/>
+            <path d="M130 272 C114 254 114 224 132 208 C142 198 160 194 176 194 C192 194 210 198 220 208 C238 224 238 254 222 272 Z" fill="#B45F3E"/>
+            <path d="M222 218 C246 208 262 224 254 244 C248 256 234 256 224 250" fill="none" stroke="#8D452A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M176 194 C176 180 184 170 194 166" fill="none" stroke="#8D452A" stroke-width="8" stroke-linecap="round"/>
+            <rect x="274" y="240" width="56" height="38" rx="6" fill="#D9AE64"/>
+            <circle cx="94" cy="252" r="22" fill="#F2E6D5" stroke="#D8C4AC" stroke-width="4"/>
+            <path d="M84 252 H104" stroke="#B45F3E" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Window table</figcaption>
+        </figure>
+        <figure class="space-item reveal">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a plate of snacks and a cup of tea">
+            <rect width="400" height="400" fill="#E9DECD"/>
+            <ellipse cx="200" cy="250" rx="150" ry="52" fill="#F7EEE1"/>
+            <ellipse cx="200" cy="244" rx="128" ry="42" fill="#EAD5BD"/>
+            <rect x="122" y="196" width="64" height="46" rx="10" fill="#D9AE64"/>
+            <path d="M122 214 H186" stroke="#B98763" stroke-width="4"/>
+            <circle cx="236" cy="214" r="26" fill="#C97A55"/>
+            <path d="M224 206 C230 202 236 208 242 202" stroke="#F4D8C4" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M270 184 H342 V236 C342 250 330 258 316 258 H296 C282 258 270 250 270 236Z" fill="#74806A"/>
+            <path d="M342 198 H354 C368 198 368 224 350 224 H342" fill="none" stroke="#5E6A54" stroke-width="8" stroke-linecap="round"/>
+            <path d="M288 164 C284 152 292 144 288 132 M310 164 C306 152 314 144 310 132" stroke="#B98763" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <figcaption>Tea &amp; treats</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Visit ============ -->
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Visit</span>
+        <h2 class="sec-title" id="visit-title">Down a lane in Old Town,<br>here's how to find Warmth Studio.</h2>
+      </div>
+
+      <div class="visit-grid">
+        <div class="info-card reveal">
+          <ul class="info-list">
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#l-pin"/></svg></span>
+              <div>
+                <strong>Address</strong>
+                <span>142 Kiln Alley, Suite 1, Old Town (sample address)<br><small>5-minute walk from Old Town Square</small></span>
+              </div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#l-clock"/></svg></span>
+              <div style="flex:1">
+                <strong>Opening hours</strong>
+                <table class="hours-table" aria-label="Opening hours by day">
+                  <tbody>
+                    <tr><th>Tue–Fri</th><td>11:00 – 20:00</td></tr>
+                    <tr><th>Sat–Sun</th><td>11:00 – 20:00</td></tr>
+                    <tr><th>Monday</th><td class="off">Closed</td></tr>
+                  </tbody>
+                </table>
+                <span><small>Classes run by reservation (11:30 / 15:00 / 18:30)</small></span>
+              </div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#l-parking"/></svg></span>
+              <div>
+                <strong>Parking</strong>
+                <span>Two dedicated spots behind the building (first come, first served when you book) · When full, the Old Town public lot is a 3-minute walk away</span>
+              </div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#l-bus"/></svg></span>
+              <div>
+                <strong>Getting here</strong>
+                <span>8 minutes by local bus from Central Station · hop off at the Kiln Alley stop, 2 minutes on foot</span>
+              </div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#l-phone"/></svg></span>
+              <div>
+                <strong>Contact</strong>
+                <span>(555) 010-0000 (sample number) · Instagram @warmthstudio</span>
+              </div>
+            </li>
+          </ul>
+          <div class="info-actions">
+            <a class="btn btn-clay" href="sms:+15550100000" data-demo-link data-demo-msg="Sample phone number — swap in your own number or SMS link (see README-EN.md)."><svg aria-hidden="true"><use href="#l-chat"/></svg>Text Us</a>
+            <a class="btn btn-ink" href="https://book.warmthstudio.example/classes" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md)."><svg aria-hidden="true"><use href="#l-calendar"/></svg>Book a Class</a>
+          </div>
+        </div>
+
+        <div class="map-card reveal">
+          <svg viewBox="0 0 600 430" role="img" aria-label="Simple map showing where Warmth Studio is located in Old Town">
+            <rect width="600" height="430" fill="#EFE4D2"/>
+            <!-- Park block -->
+            <path d="M0 0 H210 V150 H0 Z" fill="#DDE3D0"/>
+            <path d="M70 40 H180 V120 H70 Z" fill="#C9D3BA" rx="8"/>
+            <text x="125" y="84" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#5E6A54" letter-spacing=".5">Old Town Park</text>
+            <!-- Creek -->
+            <path d="M0 340 C120 310 200 370 320 340 C440 310 520 350 600 322 V430 H0 Z" fill="#CDDCE0" opacity=".8"/>
+            <text x="80" y="392" font-family="DM Sans, sans-serif" font-size="11" fill="#7C9298" letter-spacing="1.4">Mill Creek</text>
+            <!-- Roads -->
+            <path d="M210 0 V430" stroke="#FBF6EF" stroke-width="26"/>
+            <path d="M210 0 V430" stroke="#DCCDB8" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <path d="M0 190 H600" stroke="#FBF6EF" stroke-width="22"/>
+            <path d="M0 190 H600" stroke="#DCCDB8" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <path d="M380 0 L420 320" stroke="#FBF6EF" stroke-width="16"/>
+            <path d="M0 315 H600" stroke="#FBF6EF" stroke-width="14"/>
+            <!-- Building blocks -->
+            <rect x="250" y="60" width="84" height="70" rx="6" fill="#E2D3BD"/>
+            <rect x="440" y="60" width="110" height="72" rx="6" fill="#E2D3BD"/>
+            <rect x="60" y="230" width="96" height="54" rx="6" fill="#E2D3BD"/>
+            <rect x="250" y="230" width="120" height="60" rx="6" fill="#E2D3BD"/>
+            <rect x="460" y="225" width="92" height="64" rx="6" fill="#E2D3BD"/>
+            <!-- North Gate -->
+            <path d="M236 152 H188 V196 H236" fill="none" stroke="#B98763" stroke-width="7" stroke-linejoin="round"/>
+            <text x="128" y="164" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8D7760">North Gate</text>
+            <!-- Café row label -->
+            <text x="465" y="212" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8D7760">Café Row</text>
+            <!-- Marker -->
+            <g transform="translate(336 252)">
+              <circle r="46" fill="#B45F3E" opacity=".14"/>
+              <circle r="26" fill="#B45F3E" opacity=".22"/>
+              <path d="M0 22 C-22 -4 -26 -14 -26 -25 A26 26 0 0 1 26 -25 C26 -14 22 -4 0 22Z" fill="#B45F3E"/>
+              <circle cy="-24" r="9" fill="#FBF6EF"/>
+            </g>
+            <g transform="translate(336 188)">
+              <rect x="-66" y="-22" width="132" height="40" rx="10" fill="#2B2520"/>
+              <text x="0" y="4" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="19" fill="#FBF6EF">Warmth Studio</text>
+              <path d="M-8 18 L0 28 L8 18 Z" fill="#2B2520"/>
+            </g>
+            <!-- Compass -->
+            <g transform="translate(548 372)" opacity=".7">
+              <circle r="20" fill="none" stroke="#8D7760" stroke-width="1.4"/>
+              <path d="M0 -13 L5 4 L0 0 L-5 4 Z" fill="#B45F3E"/>
+              <text x="0" y="-24" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#8D7760">N</text>
+            </g>
+          </svg>
+          <div class="map-foot">
+            <span><strong>Warmth Studio</strong> · 142 Kiln Alley, Old Town</span>
+            <!-- REPLACE: your Google Maps / Naver / Apple Maps link -->
+            <button class="link" type="button" data-demo-link data-demo-msg="Sample map link — swap in your own Google Maps link (see README-EN.md).">Open in Google Maps <svg aria-hidden="true"><use href="#l-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Reservation banner ============ -->
+  <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+    <div class="reserve-inner">
+      <div>
+        <span class="kicker light">Reservation</span>
+        <h2 id="reserve-title" style="margin-top:12px">Come get your<br>hands in clay.</h2>
+        <p>Please book at least a day ahead. For same-day seats or private groups, just text us.</p>
+      </div>
+      <div>
+        <div class="reserve-actions">
+          <a class="btn btn-cream" href="https://book.warmthstudio.example/classes" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md)."><svg aria-hidden="true"><use href="#l-calendar"/></svg>Book a Class</a>
+          <a class="btn btn-ink" href="sms:+15550100000" data-demo-link data-demo-msg="Sample phone number — swap in your own number or SMS link (see README-EN.md)."><svg aria-hidden="true"><use href="#l-chat"/></svg>Text Us</a>
+        </div>
+        <p class="reserve-note" style="margin-top:14px"><svg aria-hidden="true"><use href="#l-clock"/></svg>Tue–Sun 11:00–20:00 · Closed Monday</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2 class="sec-title" id="faq-title">Frequently asked questions.</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal" open>
+          <summary><span class="q" aria-hidden="true">Q</span><span>I've never touched clay before. Is that okay?</span></summary>
+          <div class="faq-a">Absolutely — eight in ten of our guests are first-timers. Your teacher will walk you through everything from handling the clay to shaping and glazing. Just wear comfy clothes and shoes that won't slip.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span class="q" aria-hidden="true">Q</span><span>When can I pick up my finished piece?</span></summary>
+          <div class="faq-a">Kiln firing and glazing take <strong>about two weeks</strong>. We'll text you when it's ready, and you can choose studio pickup or shipping ($12).</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span class="q" aria-hidden="true">Q</span><span>Where can I park?</span></summary>
+          <div class="faq-a">There are two dedicated spots behind the building. Mention it when you book and we'll hold one for you, first come, first served. When they're full, the Old Town public lot is a 3-minute walk away.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span class="q" aria-hidden="true">Q</span><span>Can I book for a group of four or more?</span></summary>
+          <div class="faq-a">Yes. Each session seats up to six, so we take <strong>groups of 4–6</strong> as regular bookings. For 7 or more we offer private studio hire — text us to arrange it.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span class="q" aria-hidden="true">Q</span><span>How do cancellations and changes work?</span></summary>
+          <div class="faq-a">Full refund up to <strong>2 days</strong> before class, 50% the day before. Same-day cancellations and no-shows aren't refunded. One free reschedule is always included.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#l-logo"/></svg>
+          <strong>Warmth Studio</strong>
+        </div>
+        <p>We shape clay and share a cup of tea. A small studio and café down a lane in Old Town, where first-timers finish a piece in 90 minutes.</p>
+        <div class="footer-sns">
+          <button type="button" aria-label="Instagram (sample link)" data-demo-link data-demo-msg="Sample link — swap in your own Instagram URL (see README-EN.md)."><svg aria-hidden="true"><use href="#l-insta"/></svg></button>
+          <button type="button" aria-label="Text us (sample link)" data-demo-link data-demo-msg="Sample phone number — swap in your own number or SMS link (see README-EN.md)."><svg aria-hidden="true"><use href="#l-chat"/></svg></button>
+          <button type="button" aria-label="Book a class (sample link)" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md)."><svg aria-hidden="true"><use href="#l-calendar"/></svg></button>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer menu">
+        <a href="#why">Why Us</a>
+        <a href="#menu">Classes &amp; Menu</a>
+        <a href="#space">The Space</a>
+        <a href="#visit">Visit</a>
+        <a href="#faq">FAQ</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+    </div>
+    <div class="footer-info">
+      <span>Warmth Studio (sample business) · Owner Mara Ellis · EIN 00-0000000 · 142 Kiln Alley, Suite 1, Old Town</span>
+      <span>Hours Tue–Sun 11:00–20:00 · Closed Monday · (555) 010-0000 (sample)</span>
+      <span>Fonts Cormorant Garamond &amp; DM Sans (SIL Open Font License 1.1) · All illustrations are hand-built SVG made for this page.</span>
+      <span class="sample">This is a template demo page. The studio, people, prices and contact details are examples only. Booking buttons run in demo mode.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Mobile sticky booking bar ============ -->
+<div class="mobile-bar" aria-label="Quick booking">
+  <a class="btn btn-clay" href="https://book.warmthstudio.example/classes" data-demo-link data-demo-msg="Sample booking link — swap in your own booking page (see README-EN.md)."><svg aria-hidden="true"><use href="#l-calendar"/></svg>Book a Class</a>
+  <a class="btn btn-ink" href="sms:+15550100000" data-demo-link data-demo-msg="Sample phone number — swap in your own number or SMS link (see README-EN.md)."><svg aria-hidden="true"><use href="#l-chat"/></svg>Text Us</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  var header = document.querySelector(".site-header");
+  function onScroll(){
+    if(!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 6);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Mobile menu */
+  var toggle = document.querySelector(".nav-toggle");
+  var mobileNav = document.getElementById("mobile-nav");
+  if(toggle && mobileNav){
+    toggle.addEventListener("click", function(){
+      var open = header.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    mobileNav.addEventListener("click", function(e){
+      if(e.target.closest("a")){
+        header.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && header.classList.contains("nav-open")){
+        header.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        toggle.focus();
+      }
+    });
+  }
+
+  /* Scroll reveal */
+  var reveals = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("is-visible"); });
+  }else{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1, rootMargin:"0px 0px -36px 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* FAQ: keep only one answer open at a time */
+  var faqs = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+  faqs.forEach(function(item){
+    item.addEventListener("toggle", function(){
+      if(item.open){
+        faqs.forEach(function(other){
+          if(other !== item) other.open = false;
+        });
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3800);
+  }
+
+  /* Demo links: any https link that is not a .example placeholder opens normally.
+     Paste your real URL and remove data-demo-link to make a button live. */
+  var DEMO_MSG = "Sample link — swap in your own URL and remove data-demo-link (see README-EN.md).";
+  document.querySelectorAll("[data-demo-link]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      var href = el.getAttribute("href") || "";
+      var isLiveWeb = /^https?:/i.test(href) && href.indexOf(".example") === -1;
+      if(el.tagName === "A" && isLiveWeb) return;
+      e.preventDefault();
+      showToast(el.getAttribute("data-demo-msg") || DEMO_MSG);
+    });
+  });
+})();
+</script>
+<a class="demo-cta" href="https://4489893216993.gumroad.com/?utm_source=demo&utm_medium=live_demo&utm_campaign=sunridge_warmth" target="_blank" rel="noopener" aria-label="More templates on Gumroad">More templates</a></body>
+</html>

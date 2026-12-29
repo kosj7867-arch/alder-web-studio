@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunridge Farm — Hudson Valley Apples, Since 1987</title>
+<meta name="description" content="A third-generation apple farm in the Hudson Valley. Seasonal apples, hand-packed gift boxes, farm days and a four-season crate — all on one page. Sample landing page template.">
+<meta name="theme-color" content="#21402F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<!--
+  SUNRIDGE FARM — one-page landing template (English)
+  Farm & Studio Landing Page Template Pack · 01-farm-landing-en.html
+
+  HOW TO EDIT IN 3 MINUTES
+  1. Text: find "Sunridge" / "Sample" and type over it.
+  2. Colors: change the values in :root { ... } below.
+  3. Links: search for "REPLACE" and paste your own Shopify / Square / Stripe links,
+     then delete the data-demo-link attribute on that element.
+  Full guide: README-EN.md
+-->
+<style>
+/* =========================================================
+   Sunridge Farm — single-file landing page (inline CSS · SVG · JS)
+   Fonts: Fraunces, Inter (SIL Open Font License 1.1)
+   ========================================================= */
+:root{
+  --paper:#F5EFE3;
+  --paper-2:#EDE4D3;
+  --paper-3:#E5D9C3;
+  --ink:#1D2A21;
+  --ink-soft:#3A473C;
+  --muted:#5E6A5C;
+  --forest:#21402F;
+  --forest-2:#2E5440;
+  --forest-3:#183024;
+  --leaf:#5C7A52;
+  --apple:#B23B2A;
+  --apple-dark:#8E2C1E;
+  --gold:#C79A4F;
+  --gold-soft:#E2C083;
+  --line:rgba(29,42,33,.14);
+  --line-strong:rgba(29,42,33,.28);
+  --serif:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --container:1180px;
+  --pad:clamp(20px,5vw,48px);
+  --section-y:clamp(72px,9vw,128px);
+  --radius:3px;
+  --shadow:0 24px 60px -30px rgba(29,42,33,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+  letter-spacing:-.005em;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-optical-sizing:auto;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p,figure,blockquote,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+::selection{background:var(--apple);color:#fff}
+:focus-visible{outline:2px solid var(--apple);outline-offset:3px;border-radius:2px}
+
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:#fff;padding:10px 16px}
+.skip-link:focus{left:12px;top:12px}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- Shared type ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:.72rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.eyebrow.on-dark{color:rgba(245,239,227,.72)}
+.section-num{
+  font-family:var(--sans);font-size:.74rem;font-weight:500;letter-spacing:.2em;color:var(--gold);
+  display:inline-block;margin-bottom:14px;
+}
+h2.display{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2rem,3.9vw,3.2rem);
+  line-height:1.1;letter-spacing:-.028em;text-wrap:balance;
+}
+h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.25;letter-spacing:-.018em}
+.lead{font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.7;color:var(--ink-soft)}
+.muted{color:var(--muted)}
+
+/* ---------- Skip / header ---------- */
+.topbar{background:var(--forest-3);color:rgba(245,239,227,.86);font-size:.76rem;letter-spacing:.02em}
+.topbar .container{display:flex;justify-content:center;align-items:center;gap:10px;min-height:36px;text-align:center}
+.topbar .dot{width:4px;height:4px;border-radius:50%;background:var(--gold-soft);flex:none}
+
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,239,227,.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease,background .3s ease;
+}
+.site-header.is-scrolled{border-color:var(--line);background:rgba(245,239,227,.96)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.brand{display:inline-flex;align-items:center;gap:12px;flex:none}
+.brand-mark{width:36px;height:40px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:var(--serif);font-weight:600;font-size:1.18rem;letter-spacing:.005em}
+.brand-text small{font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+.site-nav{display:flex;align-items:center;gap:clamp(18px,2.3vw,32px)}
+.site-nav a{position:relative;font-size:.88rem;font-weight:500;color:var(--ink-soft);padding:6px 0;transition:color .2s ease}
+.site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--apple);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.site-nav a:hover{color:var(--ink)}
+.site-nav a:hover::after{transform:scaleX(1)}
+
+.header-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid var(--ink);border-radius:999px;font-size:.83rem;font-weight:500;transition:background .25s ease,color .25s ease}
+.header-cta:hover{background:var(--ink);color:var(--paper)}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:50%;background:transparent;cursor:pointer;align-items:center;justify-content:center;flex:none}
+.nav-toggle svg{width:18px;height:18px}
+.nav-toggle .ico-close{display:none}
+.site-header.nav-open .nav-toggle .ico-menu{display:none}
+.site-header.nav-open .nav-toggle .ico-close{display:block}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 12% 8%,rgba(199,154,79,.14),transparent 65%),
+    radial-gradient(520px 420px at 92% 88%,rgba(92,122,82,.13),transparent 70%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(44px,6vw,88px) clamp(52px,7vw,96px)}
+.hero-copy .eyebrow{margin-bottom:22px}
+.hero-copy h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.7rem,5.7vw,4.9rem);line-height:1.04;letter-spacing:-.035em;
+  margin-bottom:26px;text-wrap:balance;
+}
+.hero-copy h1 em{font-style:italic;color:var(--apple);font-weight:600}
+.hero-copy .lead{max-width:33em;margin-bottom:34px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:44px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:14px 26px;border-radius:999px;
+  font-size:.92rem;font-weight:500;letter-spacing:-.005em;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .2s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--forest);color:var(--paper);box-shadow:0 14px 28px -18px rgba(33,64,47,.9)}
+.btn-primary:hover{background:var(--forest-2)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(29,42,33,.05)}
+.btn-light{background:var(--paper);color:var(--forest-3)}
+.btn-light:hover{background:#fff}
+.btn-outline-light{border-color:rgba(245,239,227,.5);color:var(--paper)}
+.btn-outline-light:hover{border-color:var(--paper);background:rgba(245,239,227,.08)}
+.btn-apple{background:var(--apple);color:#fff;font-weight:600}
+.btn-apple:hover{background:var(--apple-dark)}
+
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);padding-top:24px;max-width:560px}
+.hero-facts li{padding-inline:18px;border-left:1px solid var(--line)}
+.hero-facts li:first-child{padding-left:0;border-left:0}
+.hero-facts strong{display:block;font-family:var(--serif);font-size:clamp(1.4rem,2.1vw,1.75rem);font-weight:600;line-height:1.15;letter-spacing:-.015em;white-space:nowrap}
+.hero-facts span{display:block;font-size:.76rem;color:var(--muted);margin-top:6px;line-height:1.45}
+
+.hero-art{position:relative}
+.hero-art-frame{position:relative;border-radius:999px 999px var(--radius) var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#EAD9BC}
+.hero-art-frame svg{width:100%;height:auto}
+.hero-caption{
+  position:absolute;right:-6px;bottom:22px;
+  background:var(--paper);border:1px solid var(--line);
+  padding:10px 16px;font-size:.74rem;letter-spacing:.02em;color:var(--ink-soft);
+  box-shadow:0 12px 26px -18px rgba(29,42,33,.5);
+}
+.hero-caption strong{font-family:var(--serif);font-size:.86rem;color:var(--ink);margin-right:6px}
+
+/* ---------- Story ---------- */
+.section{padding-block:var(--section-y)}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,5vw,64px)}
+.section-head .text{max-width:600px}
+.section-head .text .eyebrow{margin-bottom:16px}
+.section-head p.lead{max-width:26em;margin-top:14px}
+
+.story{background:var(--paper)}
+.story-intro{max-width:700px;margin-bottom:clamp(36px,5vw,56px)}
+.story-intro h2{margin-bottom:20px}
+.story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.season{
+  position:relative;background:var(--paper);border-top:1px solid var(--line-strong);
+  padding-top:22px;display:flex;flex-direction:column;gap:12px;
+}
+.season .season-top{display:flex;align-items:center;justify-content:space-between}
+.season .season-label{font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:.005em}
+.season .season-time{font-size:.7rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.season .season-icon{width:52px;height:52px;color:var(--leaf)}
+.season p{font-size:.87rem;color:var(--ink-soft);line-height:1.68}
+.season .season-note{font-size:.74rem;color:var(--muted);margin-top:auto;padding-top:6px}
+
+.story-quote{
+  margin-top:clamp(38px,5vw,60px);
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,38px);align-items:center;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(24px,3.4vw,40px) clamp(22px,3.4vw,44px);
+}
+.story-quote .stamp{width:86px;height:86px;flex:none}
+.story-quote blockquote{font-family:var(--serif);font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.42;font-weight:500;letter-spacing:-.015em}
+.story-quote cite{display:block;font-style:normal;font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+
+/* ---------- Seasonal products ---------- */
+.products{background:var(--paper-2)}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.product{
+  display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;
+}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product-art{position:relative;aspect-ratio:4/3;overflow:hidden}
+.product-art svg{width:100%;height:100%}
+.product-tag{
+  position:absolute;left:14px;top:14px;background:var(--paper);border:1px solid var(--line);
+  font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;color:var(--ink-soft);
+}
+.product-tag.accent{background:var(--apple);border-color:var(--apple);color:#fff}
+.product-body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.product-body h3{font-size:1.32rem}
+.product-body .desc{font-size:.87rem;color:var(--ink-soft);line-height:1.65}
+.product-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.product-specs li{font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.product-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.price{font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:-.015em}
+.price small{font-family:var(--sans);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:4px;letter-spacing:0}
+.product-link{font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;gap:5px;color:var(--apple);white-space:nowrap}
+.product-link svg{width:14px;height:14px;transition:transform .2s ease}
+.product-link:hover svg{transform:translateX(3px)}
+.product-note{margin-top:22px;font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:8px}
+.product-note svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--leaf)}
+
+/* ---------- Gift boxes ---------- */
+.gift{background:var(--forest-3);color:var(--paper);position:relative;overflow:hidden}
+.gift::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 420px at 85% 20%,rgba(199,154,79,.16),transparent 70%);pointer-events:none}
+.gift-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,5vw,72px);align-items:center}
+.gift h2{color:var(--paper);margin-bottom:18px}
+.gift .lead{color:rgba(245,239,227,.78);max-width:30em;margin-bottom:34px}
+.gift-list{border-top:1px solid rgba(245,239,227,.22)}
+.gift-item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:20px 0;border-bottom:1px solid rgba(245,239,227,.22)}
+.gift-item h3{font-size:1.16rem;color:var(--paper)}
+.gift-item .gift-desc{grid-column:1;font-size:.82rem;color:rgba(245,239,227,.66);line-height:1.55}
+.gift-item .gift-price{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--serif);font-weight:600;font-size:1.18rem;color:var(--gold-soft);white-space:nowrap}
+.gift-item .gift-price small{display:block;font-family:var(--sans);font-weight:400;font-size:.68rem;color:rgba(245,239,227,.55);text-align:right;margin-top:2px}
+.gift-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.gift-art{position:relative}
+.gift-art-frame{border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#2E5440,#1A3226);border:1px solid rgba(245,239,227,.16);box-shadow:0 30px 70px -34px rgba(0,0,0,.7)}
+.gift-art-frame svg{width:100%;height:auto}
+.gift-stamp{position:absolute;left:18px;bottom:18px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,227,.55)}
+
+/* ---------- Experience & subscription ---------- */
+.experience{background:var(--paper)}
+.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:clamp(48px,6vw,84px)}
+.exp-card{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#F8F3E9,var(--paper));position:relative;overflow:hidden}
+.exp-card::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(199,154,79,.12)}
+.exp-card .exp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exp-card .exp-icon{width:44px;height:44px;color:var(--apple)}
+.exp-card .exp-type{font-size:.68rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.exp-card h3{font-size:clamp(1.35rem,2vw,1.65rem)}
+.exp-card p{font-size:.9rem;color:var(--ink-soft);line-height:1.68;max-width:34em}
+.exp-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.exp-meta li{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink-soft);background:rgba(255,255,255,.5)}
+.exp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.exp-foot .price{font-size:1.35rem}
+
+.contact-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,5vw,72px);align-items:start}
+.contact-info .eyebrow{margin-bottom:16px}
+.contact-info h2{margin-bottom:18px}
+.contact-info p.lead{max-width:26em;margin-bottom:28px}
+.contact-list{display:grid;gap:14px;margin-bottom:30px}
+.contact-list li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--ink-soft)}
+.contact-list svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--leaf)}
+.contact-list strong{display:block;color:var(--ink);font-weight:500;margin-bottom:1px}
+.contact-list span{font-size:.82rem;color:var(--muted)}
+
+.form-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3.2vw,40px)}
+.form-card h3{margin-bottom:6px}
+.form-card .form-lead{font-size:.84rem;color:var(--muted);margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:.79rem;font-weight:500;color:var(--ink-soft);display:flex;gap:4px;align-items:center}
+.field label .req{color:var(--apple);font-size:.72rem}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--paper);border:1px solid var(--line-strong);border-radius:2px;
+  padding:12px 14px;font-size:.9rem;line-height:1.5;transition:border-color .2s ease,box-shadow .2s ease;
+  appearance:none;-webkit-appearance:none;
+}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D2A21' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(33,64,47,.12)}
+.consent{grid-column:1 / -1;display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--muted);line-height:1.55}
+.consent input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--forest)}
+.form-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.form-note{font-size:.72rem;color:var(--muted);line-height:1.5}
+.form-success{
+  display:none;padding:26px 24px;border:1px solid var(--forest);background:rgba(33,64,47,.06);border-radius:var(--radius);
+}
+.form-success strong{display:block;font-family:var(--serif);font-size:1.25rem;margin-bottom:8px}
+.form-success p{font-size:.86rem;color:var(--ink-soft);line-height:1.65}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--forest-3);color:rgba(245,239,227,.72);padding-block:clamp(48px,6vw,72px) 32px;font-size:.82rem}
+.footer-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(245,239,227,.18)}
+.footer-brand{display:flex;align-items:center;gap:12px;color:var(--paper);margin-bottom:16px}
+.footer-brand strong{font-family:var(--serif);font-size:1.16rem}
+.footer-top p{max-width:34em;line-height:1.7;color:rgba(245,239,227,.62)}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 24px;align-content:flex-start;justify-content:flex-end}
+.footer-links a{color:rgba(245,239,227,.8);transition:color .2s ease}
+.footer-links a:hover{color:#fff}
+.footer-info{margin-top:28px;display:grid;gap:8px;font-size:.76rem;color:rgba(245,239,227,.55);line-height:1.65}
+.footer-info .sample-note{color:var(--gold-soft);margin-top:8px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:300;
+  max-width:min(92vw,480px);background:var(--ink);color:var(--paper);
+  padding:13px 20px;border-radius:999px;font-size:.8rem;line-height:1.45;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn,.product,.site-nav a::after{transition:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding-block:36px 56px}
+  .hero-art{max-width:560px;margin-inline:auto;width:100%}
+  .gift-grid,.contact-grid{grid-template-columns:1fr}
+  .gift-art{max-width:560px}
+  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+  .product-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .footer-top{grid-template-columns:1fr}
+  .footer-links{justify-content:flex-start}
+}
+@media (max-width:900px){
+  .header-cta{display:none}
+  .nav-toggle{display:inline-flex}
+  .site-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:8px var(--pad) 20px;box-shadow:0 26px 40px -28px rgba(29,42,33,.5);
+  }
+  .site-header.nav-open .site-nav{display:flex}
+  .site-nav a{padding:15px 2px;border-bottom:1px solid var(--line);font-size:.98rem}
+  .site-nav a::after{display:none}
+  .site-nav .mobile-cta{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--forest);color:var(--paper);border:0;border-radius:999px;padding:14px 18px;font-size:.9rem;font-weight:500}
+  .header-inner{min-height:66px}
+}
+@media (min-width:901px){.site-nav .mobile-cta{display:none}}
+@media (max-width:680px){
+  .hero-copy h1{font-size:clamp(2.5rem,10.5vw,3.4rem)}
+  .hero-actions{gap:10px;margin-bottom:34px}
+  .hero-actions .btn{flex:1 1 auto;padding-inline:18px}
+  .hero-facts{max-width:none;padding-top:20px}
+  .hero-facts li{padding-inline:12px}
+  .hero-facts span{font-size:.7rem}
+  .hero-caption{right:8px;bottom:12px;padding:8px 12px;font-size:.68rem}
+  .season{padding-top:16px}
+  .story-quote{grid-template-columns:1fr;gap:16px}
+  .story-quote .stamp{width:64px;height:64px}
+  .exp-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .gift-item{grid-template-columns:1fr}
+  .gift-item .gift-price{grid-column:1;grid-row:auto;text-align:left;margin-top:4px}
+  .gift-item .gift-price small{text-align:left}
+  .topbar .container{font-size:.68rem;min-height:32px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media (max-width:560px){
+  .topbar .dot,.topbar span:last-child{display:none}
+  .topbar .container{font-size:.7rem}
+}
+@media (max-width:420px){
+  .hero-facts{grid-template-columns:1fr;gap:12px}
+  .hero-facts li{padding:0;border-left:0;display:flex;align-items:baseline;gap:10px}
+  .hero-facts span{margin-top:0}
+  .story-grid{grid-template-columns:1fr}
+}
+</style>
+<style>.demo-cta{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;background:#0f3f45;color:#fff;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(9,43,48,.28);letter-spacing:.01em;opacity:.94;transition:transform .15s ease,opacity .15s ease}.demo-cta:hover{opacity:1;transform:translateY(-1px)}.demo-cta:focus-visible{outline:3px solid #f0ab84;outline-offset:2px}@media(max-width:860px){.demo-cta{right:12px;bottom:14px;padding:8px 13px;font-size:12.5px}}</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ Hidden SVG symbols ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-apple-mark" viewBox="0 0 36 40">
+      <path d="M18 11c-3-4-9-4-12 0-3 4-2 11 1 16 2 4 5 8 8 8 1 0 2-.6 3-1.2 1 .6 2 1.2 3 1.2 3 0 6-4 8-8 3-5 4-12 1-16-3-4-9-4-12 0Z" fill="#B23B2A"/>
+      <path d="M18 11c0-4 2-7 5-9" fill="none" stroke="#21402F" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 6c3-3 8-3 10-1-2 3-7 4-10 1Z" fill="#5C7A52"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 20 20"><path d="M10 2.5c-4.4 0-8 2.9-8 6.5 0 2 1.1 3.8 2.8 5-.2 1-.8 2.1-1.7 3 1.8-.1 3.5-.7 4.7-1.6.7.2 1.4.2 2.2.2 4.4 0 8-2.9 8-6.6s-3.6-6.5-8-6.5Z" fill="currentColor"/><circle cx="6.7" cy="9" r="1" fill="#F5EFE3"/><circle cx="10" cy="9" r="1" fill="#F5EFE3"/><circle cx="13.3" cy="9" r="1" fill="#F5EFE3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 9.2l2.5 2.5 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4M8 4.8v.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M10 18s6-5.2 6-9.5A6 6 0 0 0 4 8.5C4 12.8 10 18 10 18Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 20 20"><path d="M5.2 3.2h2.6l1.3 3.3-1.7 1.3a10 10 0 0 0 4.8 4.8l1.3-1.7 3.3 1.3v2.6c0 .9-.8 1.6-1.7 1.5C8.6 15.7 4.3 11.4 3.7 4.9c-.1-.9.6-1.7 1.5-1.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 20 20"><rect x="3" y="4.6" width="14" height="10.8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.6 5.6 10 10.6l6.4-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <!-- Season icons -->
+    <symbol id="i-spring" viewBox="0 0 56 56">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="28" cy="28" r="4.2" fill="currentColor" fill-opacity=".14"/>
+        <path d="M28 23.8c-1.5-6.5 1.4-10.8 4.5-12.4 1.6 4.1.4 9.3-4.5 12.4Z"/>
+        <path d="M32.2 28c6.5-1.5 10.8 1.4 12.4 4.5-4.1 1.6-9.3.4-12.4-4.5Z"/>
+        <path d="M28 32.2c1.5 6.5-1.4 10.8-4.5 12.4-1.6-4.1-.4-9.3 4.5-12.4Z"/>
+        <path d="M23.8 28c-6.5 1.5-10.8-1.4-12.4-4.5 4.1-1.6 9.3-.4 12.4 4.5Z"/>
+        <path d="M28 12v4M44 28h-4M28 44v-4M12 28h4"/>
+      </g>
+    </symbol>
+    <symbol id="i-summer" viewBox="0 0 56 56">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="21" cy="20" r="7"/>
+        <path d="M21 6v4M21 30v4M7 20h4M31 20h4M11 10l3 3M31 30l-3-3M31 10l-3 3M11 30l3-3"/>
+        <path d="M26 44c2-10 9-16 19-16-1 10-8 16-19 16Z" fill="currentColor" fill-opacity=".12"/>
+        <path d="M26 44c3-5 6-8 10-11"/>
+      </g>
+    </symbol>
+    <symbol id="i-autumn" viewBox="0 0 56 56">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 20c-4-4.5-11-4.5-14.5 0-3.5 4.5-2.3 12.4 1.3 18 2.4 3.8 5.6 7.5 9.4 7.5 1.3 0 2.5-.6 3.8-1.3 1.3.7 2.5 1.3 3.8 1.3 3.8 0 7-3.7 9.4-7.5 3.6-5.6 4.8-13.5 1.3-18-3.5-4.5-10.5-4.5-14.5 0Z" fill="currentColor" fill-opacity=".12"/>
+        <path d="M28 20c0-4.5 2.2-8 5.5-10"/>
+        <path d="M30 14c3.4-3 8.6-3 11-1-2.2 3.4-7.8 4.4-11 1Z" fill="currentColor" fill-opacity=".12"/>
+      </g>
+    </symbol>
+    <symbol id="i-winter" viewBox="0 0 56 56">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 22l18-10 18 10v20L28 50 10 42V22Z"/>
+        <path d="M10 22l18 10 18-10M28 32v18"/>
+        <path d="M19 17l18 10"/>
+        <path d="M28 6v6M25 8.5l3 3 3-3"/>
+      </g>
+    </symbol>
+    <symbol id="i-sprout" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 38V20"/>
+        <path d="M22 24c-7 0-11-4-11-9 6 0 11 3 11 9Z" fill="currentColor" fill-opacity=".12"/>
+        <path d="M22 20c6 0 10-4 10-8-6 0-10 3-10 8Z" fill="currentColor" fill-opacity=".12"/>
+        <path d="M12 38h20"/>
+      </g>
+    </symbol>
+    <symbol id="i-jar" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="13" y="12" width="18" height="25" rx="4"/>
+        <path d="M15 12V8h14v4M13 20h18"/>
+        <path d="M22 25c-2-2-5-2-6.5 0-1.5 2-.5 5 .7 7 .8 1.4 2 2.6 3.3 2.6.8 0 1.6-.3 2.5-.7.9.4 1.7.7 2.5.7 1.3 0 2.5-1.2 3.3-2.6 1.2-2 2.2-5 .7-7-1.5-2-4.5-2-6.5 0Z" fill="currentColor" fill-opacity=".14"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ Announcement bar ============ -->
+<div class="topbar">
+  <div class="container">
+    <span>2026 harvest has begun — Honeycrisp now picking</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span>Holiday gift boxes open for pre-order</span>
+  </div>
+</div>
+
+<!-- ============ Header ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Sunridge Farm home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-apple-mark"/></svg>
+      <span class="brand-text">
+        <strong>Sunridge Farm</strong>
+        <small>Hudson Valley · Since 1987</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main menu">
+      <a href="#story">Story</a>
+      <a href="#products">Seasonal</a>
+      <a href="#gift">Gift Boxes</a>
+      <a href="#experience">Visit &amp; Subscribe</a>
+      <a href="#contact">Contact</a>
+      <a class="mobile-cta" href="https://shop.sunridgefarm.example/" data-demo-link data-demo-msg="Sample shop link — swap in your Shopify, Square or Stripe URL (see README-EN.md).">Shop Online</a>
+    </nav>
+
+    <!-- REPLACE: paste your Shopify / Square / Stripe shop URL below and remove data-demo-link -->
+    <a class="header-cta" href="https://shop.sunridgefarm.example/" data-demo-link data-demo-msg="Sample shop link — swap in your Shopify, Square or Stripe URL (see README-EN.md).">
+      Shop Online
+      <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="ico-menu" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="ico-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Hudson Valley · Apple Farm</span>
+        <h1 id="hero-title">Worth the wait:<br><em>one great</em> apple.</h1>
+        <p class="lead">High on a Hudson Valley ridge, three generations have tended these trees by hand. From spring blossom to autumn harvest, we pick at peak ripeness and ship straight from the farm.</p>
+        <div class="hero-actions">
+          <!-- REPLACE: primary shop link (Shopify / Square / Stripe payment link) -->
+          <a class="btn btn-primary" href="https://shop.sunridgefarm.example/" data-demo-link data-demo-msg="Sample shop link — swap in your Shopify, Square or Stripe URL (see README-EN.md).">
+            Shop Online
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#experience">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>
+            Visit the Farm
+          </a>
+        </div>
+        <ul class="hero-facts" aria-label="Farm highlights">
+          <li><strong>39 yrs</strong><span>Three generations on one ridge</span></li>
+          <li><strong>14.5°Bx</strong><span>Average sugar at harvest</span></li>
+          <li><strong>48 hrs</strong><span>From tree to shipping box</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="hero-art-frame">
+          <!-- Arch-frame illustration: sunrise over orchard hills and an apple branch -->
+          <svg viewBox="0 0 640 700" role="img" aria-label="Illustration of a sunrise over orchard hills with a branch of ripe apples">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F6E7C9"/>
+                <stop offset=".55" stop-color="#EFD6A7"/>
+                <stop offset="1" stop-color="#E7C78F"/>
+              </linearGradient>
+              <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#F4CC7C"/>
+                <stop offset=".7" stop-color="#E7B25A"/>
+                <stop offset="1" stop-color="#DFA44A"/>
+              </radialGradient>
+              <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8FA07A"/>
+                <stop offset="1" stop-color="#6E8362"/>
+              </linearGradient>
+              <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#456349"/>
+                <stop offset="1" stop-color="#33503B"/>
+              </linearGradient>
+              <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#26422F"/>
+                <stop offset="1" stop-color="#1A3123"/>
+              </linearGradient>
+              <radialGradient id="appleRed" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#D25A3E"/>
+                <stop offset=".55" stop-color="#B23B2A"/>
+                <stop offset="1" stop-color="#82251A"/>
+              </radialGradient>
+              <radialGradient id="appleRed2" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#CC5238"/>
+                <stop offset=".55" stop-color="#A93526"/>
+                <stop offset="1" stop-color="#7A2118"/>
+              </radialGradient>
+              <clipPath id="archClip">
+                <path d="M24 700 V310 A296 296 0 0 1 616 310 V700 Z"/>
+              </clipPath>
+            </defs>
+
+            <g clip-path="url(#archClip)">
+              <rect width="640" height="700" fill="url(#sky)"/>
+              <!-- Distant hills -->
+              <path d="M24 470 Q140 405 260 448 T470 430 T616 450 V700 H24 Z" fill="url(#hillFar)" opacity=".85"/>
+              <path d="M24 492 Q170 436 320 482 T616 470 V700 H24 Z" fill="#7C9169" opacity=".75"/>
+              <!-- Sun -->
+              <circle cx="420" cy="300" r="118" fill="url(#sun)"/>
+              <circle cx="420" cy="300" r="152" fill="#E7B25A" opacity=".18"/>
+              <!-- Middle hill and orchard rows -->
+              <path d="M24 545 Q190 488 350 528 T616 512 V700 H24 Z" fill="url(#hillMid)"/>
+              <g fill="#2A4A35">
+                <circle cx="92" cy="536" r="13"/><rect x="90.5" y="548" width="3" height="10"/>
+                <circle cx="148" cy="523" r="12"/><rect x="146.5" y="534" width="3" height="9"/>
+                <circle cx="206" cy="522" r="12"/><rect x="204.5" y="533" width="3" height="9"/>
+                <circle cx="262" cy="531" r="13"/><rect x="260.5" y="543" width="3" height="10"/>
+                <circle cx="322" cy="530" r="12"/><rect x="320.5" y="541" width="3" height="9"/>
+                <circle cx="382" cy="523" r="13"/><rect x="380.5" y="535" width="3" height="10"/>
+                <circle cx="446" cy="516" r="12"/><rect x="444.5" y="527" width="3" height="9"/>
+                <circle cx="512" cy="521" r="13"/><rect x="510.5" y="533" width="3" height="10"/>
+                <circle cx="574" cy="516" r="12"/><rect x="572.5" y="527" width="3" height="9"/>
+              </g>
+              <g fill="#C0472F" opacity=".9">
+                <circle cx="86" cy="532" r="2.6"/><circle cx="158" cy="519" r="2.4"/><circle cx="214" cy="527" r="2.4"/>
+                <circle cx="270" cy="527" r="2.6"/><circle cx="330" cy="526" r="2.4"/><circle cx="392" cy="519" r="2.6"/>
+                <circle cx="455" cy="512" r="2.4"/><circle cx="520" cy="517" r="2.6"/><circle cx="583" cy="512" r="2.4"/>
+              </g>
+              <!-- Near hill -->
+              <path d="M24 618 Q180 566 360 604 T616 592 V700 H24 Z" fill="url(#hillNear)"/>
+              <!-- Soil contour line -->
+              <path d="M24 656 Q180 620 360 648 T616 640" fill="none" stroke="#C79A4F" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 7"/>
+
+              <!-- Apple branch -->
+              <g>
+                <path d="M650 108 C560 128 500 168 458 222 C430 258 418 292 416 326" fill="none" stroke="#2B2A20" stroke-width="7" stroke-linecap="round"/>
+                <path d="M520 150 C536 176 544 206 542 238" fill="none" stroke="#2B2A20" stroke-width="4" stroke-linecap="round"/>
+                <path d="M478 206 C454 194 432 184 408 180" fill="none" stroke="#2B2A20" stroke-width="4" stroke-linecap="round"/>
+                <!-- Leaves -->
+                <path d="M566 132 C548 100 558 70 590 62 C606 92 596 122 566 132Z" fill="#4F6F49"/>
+                <path d="M562 142 C594 138 618 154 628 182 C596 188 572 174 562 142Z" fill="#5C7A52"/>
+                <path d="M500 168 C478 150 452 150 432 166 C456 186 484 188 500 168Z" fill="#4F6F49"/>
+                <path d="M520 236 C500 250 470 254 446 244 C466 222 496 218 520 236Z" fill="#5C7A52"/>
+                <path d="M446 204 C446 180 462 160 486 152 C492 178 476 200 446 204Z" fill="#6E8A5E"/>
+                <!-- Apple 1 -->
+                <path d="M414 330 C410 320 404 312 398 306" fill="none" stroke="#2B2A20" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M400 330 C388 310 358 312 342 332 C324 356 332 398 352 424 C366 442 384 456 398 456 C405 456 410 453 414 450 C418 453 423 456 430 456 C444 456 462 442 476 424 C496 398 504 356 486 332 C470 312 440 310 428 330 C423 326 405 326 400 330Z" fill="url(#appleRed)"/>
+                <ellipse cx="366" cy="376" rx="20" ry="31" fill="#F6D9C4" opacity=".22" transform="rotate(-18 366 376)"/>
+                <!-- Apple 2 -->
+                <path d="M542 238 C540 232 536 234 532 242" fill="none" stroke="#2B2A20" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M532 240 C522 224 498 226 486 242 C472 262 478 294 494 316 C505 330 519 340 530 340 C535 340 539 338 542 336 C545 338 549 340 554 340 C565 340 579 330 590 316 C606 294 612 262 598 242 C586 226 562 224 552 240 C548 237 536 237 532 240Z" fill="url(#appleRed2)"/>
+                <ellipse cx="506" cy="270" rx="14" ry="22" fill="#F6D9C4" opacity=".2" transform="rotate(-18 506 270)"/>
+              </g>
+
+              <!-- Stamp -->
+              <g transform="translate(112 596) rotate(-8)">
+                <circle r="58" fill="#F5EFE3" opacity=".96"/>
+                <circle r="50" fill="none" stroke="#21402F" stroke-width="1.2" stroke-dasharray="2 4"/>
+                <text x="0" y="-16" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="3" fill="#5E6A5C">SINCE</text>
+                <text x="0" y="12" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="30" letter-spacing="1" fill="#21402F">1987</text>
+                <text x="0" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.6" letter-spacing="1.6" fill="#B23B2A">HUDSON VALLEY</text>
+              </g>
+            </g>
+            <path d="M24 700 V310 A296 296 0 0 1 616 310 V700" fill="none" stroke="#1D2A21" stroke-opacity=".22" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="hero-caption"><strong>1,400 ft</strong>Hudson Valley ridge · 18°F day-to-night swing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 Story ============ -->
+  <section class="section story" id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div class="story-intro reveal">
+        <span class="section-num">01 — STORY</span>
+        <h2 class="display" id="story-title">From first blossom to last frost,<br>we keep the tree's clock.</h2>
+        <p class="lead">An apple takes a full year to become itself. It wakes in March, blooms white in May, and turns red by October. At Sunridge, we don't rush it — we simply keep up.</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="season reveal">
+          <div class="season-top">
+            <span class="season-label">Spring · Bloom</span>
+            <span class="season-time">03 — 05</span>
+          </div>
+          <svg class="season-icon" aria-hidden="true"><use href="#i-spring"/></svg>
+          <p>When the white blossoms open, the work begins: pollinating each cluster by hand, brush by brush. Every apple starts with a careful hand on a breezy morning.</p>
+          <span class="season-note">Hand pollination · thinning</span>
+        </article>
+        <article class="season reveal">
+          <div class="season-top">
+            <span class="season-label">Summer · Grow</span>
+            <span class="season-time">06 — 08</span>
+          </div>
+          <svg class="season-icon" aria-hidden="true"><use href="#i-summer"/></svg>
+          <p>In the longest days of the year, we thin each tree down to the fruit it can truly raise. Letting go is how one great apple gets made.</p>
+          <span class="season-note">Thinning · netting</span>
+        </article>
+        <article class="season reveal">
+          <div class="season-top">
+            <span class="season-label">Autumn · Harvest</span>
+            <span class="season-time">09 — 11</span>
+          </div>
+          <svg class="season-icon" aria-hidden="true"><use href="#i-autumn"/></svg>
+          <p>On dew-soaked mornings we pick tree by tree as sugar levels peak. Whatever is picked today is packed and on its way within 48 hours.</p>
+          <span class="season-note">Honeycrisp · Fuji · Evercrisp, in turn</span>
+        </article>
+        <article class="season reveal">
+          <div class="season-top">
+            <span class="season-label">Winter · Share</span>
+            <span class="season-time">12 — 02</span>
+          </div>
+          <svg class="season-icon" aria-hidden="true"><use href="#i-winter"/></svg>
+          <p>Picked apples rest in cold storage, breathing slowly. By the holidays they reach someone's table as gift boxes or a four-season crate.</p>
+          <span class="season-note">Cold storage · gift boxes</span>
+        </article>
+      </div>
+
+      <div class="story-quote reveal">
+        <svg class="stamp" viewBox="0 0 86 86" aria-hidden="true">
+          <circle cx="43" cy="43" r="41" fill="none" stroke="#21402F" stroke-width="1.2" stroke-dasharray="2 4"/>
+          <circle cx="43" cy="43" r="33" fill="rgba(92,122,82,.12)"/>
+          <g transform="translate(25 22) scale(0.95)"><use href="#i-apple-mark" width="36" height="40"/></g>
+        </svg>
+        <div>
+          <blockquote>“We don't hurry the trees. We wait as long as they need — that's what gives an apple its taste.”</blockquote>
+          <cite>Sunridge Farm · Third-generation grower, Daniel Hale</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 Seasonal ============ -->
+  <section class="section products" id="products" aria-labelledby="products-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="text">
+          <span class="section-num">02 — SEASONAL</span>
+          <h2 class="display" id="products-title">The best of the season, right now.</h2>
+          <p class="lead">We ship in the order the fruit ripens. Packed at the farm, so it arrives tasting the way it did on the branch.</p>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <article class="product reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a ripe red Honeycrisp apple">
+              <defs>
+                <linearGradient id="p1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1E6D2"/><stop offset="1" stop-color="#E6D5B8"/></linearGradient>
+                <radialGradient id="p1apple" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D65E41"/><stop offset=".55" stop-color="#B23B2A"/><stop offset="1" stop-color="#7D2218"/></radialGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#p1bg)"/>
+              <circle cx="200" cy="160" r="108" fill="#E7C58E" opacity=".35"/>
+              <ellipse cx="200" cy="258" rx="92" ry="12" fill="#1D2A21" opacity=".12"/>
+              <path d="M200 116 C190 96 162 98 148 116 C132 136 138 174 154 196 C164 210 178 222 192 222 C198 222 202 220 206 217 C210 220 214 222 220 222 C234 222 248 210 258 196 C274 174 280 136 264 116 C250 98 222 96 212 116 C209 113 203 113 200 116Z" fill="url(#p1apple)"/>
+              <ellipse cx="174" cy="148" rx="17" ry="27" fill="#F8DCC8" opacity=".24" transform="rotate(-18 174 148)"/>
+              <path d="M200 112 C201 96 208 84 220 76" fill="none" stroke="#2B2A20" stroke-width="5" stroke-linecap="round"/>
+              <path d="M212 94 C224 78 248 76 262 84 C252 100 230 104 212 94Z" fill="#5C7A52"/>
+              <path d="M188 94 C176 78 152 76 138 84 C148 100 170 104 188 94Z" fill="#4F6F49"/>
+            </svg>
+            <span class="product-tag accent">In Season · Best Seller</span>
+          </div>
+          <div class="product-body">
+            <h3>Sunridge Honeycrisp</h3>
+            <p class="desc">The first apple of the season. Bright, snappy and seriously juicy — the one made for mornings.</p>
+            <ul class="product-specs"><li>Picks mid-Sept–Oct</li><li>14°Bx and up</li><li>11 lb / 22 lb</li></ul>
+            <div class="product-foot">
+              <span class="price">$36<small>/ 11 lb box</small></span>
+              <!-- REPLACE: product URL (Square, Stripe Payment Link or Shopify product) -->
+              <a class="product-link" href="https://shop.sunridgefarm.example/products/honeycrisp-11lb" data-demo-link data-demo-msg="Sample shop link — swap in your own product URL (see README-EN.md).">Order Now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a wooden crate holding two apples">
+              <defs>
+                <linearGradient id="p2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EBDC"/><stop offset="1" stop-color="#D7DCC5"/></linearGradient>
+                <radialGradient id="p2apple" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D25A3E"/><stop offset=".55" stop-color="#AE3A29"/><stop offset="1" stop-color="#7D2218"/></radialGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#p2bg)"/>
+              <circle cx="200" cy="128" r="98" fill="#C9D2B4" opacity=".45"/>
+              <!-- Crate -->
+              <path d="M96 170 H304 L286 254 H114 Z" fill="#C49A63"/>
+              <path d="M96 170 H304 L298 192 H102 Z" fill="#D7B07A"/>
+              <path d="M96 170 L114 254 M304 170 L286 254" stroke="#A87F4B" stroke-width="3" fill="none"/>
+              <path d="M150 192 V254 M250 192 V254" stroke="#A87F4B" stroke-width="2" opacity=".5"/>
+              <!-- Two apples -->
+              <g>
+                <circle cx="160" cy="140" r="46" fill="url(#p2apple)"/>
+                <ellipse cx="146" cy="124" rx="11" ry="17" fill="#F8DCC8" opacity=".24" transform="rotate(-18 146 124)"/>
+                <path d="M160 96 c1-10 6-18 14-23" stroke="#2B2A20" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M170 84 c8-10 22-11 31-6 c-6 11-20 14-31 6Z" fill="#5C7A52"/>
+              </g>
+              <g>
+                <circle cx="244" cy="146" r="42" fill="url(#p2apple)"/>
+                <ellipse cx="232" cy="131" rx="10" ry="15" fill="#F8DCC8" opacity=".22" transform="rotate(-18 232 131)"/>
+                <path d="M244 106 c1-9 6-15 12-19" stroke="#2B2A20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M252 96 c7-9 19-10 27-5 c-5 9-17 12-27 5Z" fill="#4F6F49"/>
+              </g>
+              <!-- Label -->
+              <rect x="158" y="206" width="84" height="28" rx="2" fill="#F5EFE3" opacity=".94"/>
+              <text x="200" y="225" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#21402F">Sunridge</text>
+            </svg>
+            <span class="product-tag">Seasonal Limited</span>
+          </div>
+          <div class="product-body">
+            <h3>Late-Harvest Fuji</h3>
+            <p class="desc">A winter apple, picked in November. Firm, deeply sweet, and made to keep.</p>
+            <ul class="product-specs"><li>Picks November</li><li>Ships from cold storage</li><li>11 lb / 22 lb</li></ul>
+            <div class="product-foot">
+              <span class="price">$39<small>/ 11 lb box</small></span>
+              <a class="product-link" href="https://shop.sunridgefarm.example/products/fuji-11lb" data-demo-link data-demo-msg="Sample shop link — swap in your own product URL (see README-EN.md).">Order Now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a glass jar of slow-cooked apple syrup">
+              <defs>
+                <linearGradient id="p3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2E3D0"/><stop offset="1" stop-color="#E8D0B4"/></linearGradient>
+                <linearGradient id="jam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A556"/><stop offset="1" stop-color="#C07C34"/></linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#p3bg)"/>
+              <circle cx="200" cy="152" r="102" fill="#E6BE8C" opacity=".4"/>
+              <ellipse cx="200" cy="254" rx="78" ry="11" fill="#1D2A21" opacity=".12"/>
+              <!-- Jar -->
+              <rect x="150" y="96" width="100" height="148" rx="18" fill="#F7F1E6" opacity=".75" stroke="#B9A98D" stroke-width="2"/>
+              <rect x="158" y="128" width="84" height="108" rx="12" fill="url(#jam)"/>
+              <rect x="164" y="78" width="72" height="22" rx="5" fill="#21402F"/>
+              <rect x="170" y="72" width="60" height="10" rx="4" fill="#C79A4F"/>
+              <!-- Label -->
+              <rect x="163" y="150" width="74" height="60" rx="3" fill="#F5EFE3"/>
+              <text x="200" y="172" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#21402F">Apple</text>
+              <text x="200" y="187" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#21402F">Syrup</text>
+              <text x="200" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.4" letter-spacing="1.4" fill="#5E6A5C">SINCE 1987</text>
+              <!-- Apple slice -->
+              <g transform="translate(276 208) rotate(14)">
+                <circle r="26" fill="#F6E6CB" stroke="#B23B2A" stroke-width="5"/>
+                <circle r="6" fill="#E8C38C"/>
+                <path d="M0 -6 V6 M-6 0 H6" stroke="#C79A4F" stroke-width="1.4"/>
+              </g>
+              <!-- Leaf -->
+              <path d="M104 240 C122 216 152 210 172 220 C156 244 126 252 104 240Z" fill="#5C7A52"/>
+              <path d="M114 236 C132 228 148 224 164 222" stroke="#3F5A3C" stroke-width="1.6" fill="none"/>
+            </svg>
+            <span class="product-tag">Year-Round</span>
+          </div>
+          <div class="product-body">
+            <h3>Slow-Cooked Apple Syrup</h3>
+            <p class="desc">Nothing but apples, simmered low and slow with no added sugar. One spoon is all it takes in sparkling water or tea.</p>
+            <ul class="product-specs"><li>17 fl oz glass jar</li><li>No added sugar · no preservatives</li><li>Shelf stable</li></ul>
+            <div class="product-foot">
+              <span class="price">$18<small>/ jar</small></span>
+              <a class="product-link" href="https://shop.sunridgefarm.example/products/apple-syrup" data-demo-link data-demo-msg="Sample shop link — swap in your own product URL (see README-EN.md).">Order Now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="product-note">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Sample products and prices — edit them to match your own harvest, box sizes and shop.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 03 Gift Boxes ============ -->
+  <section class="section gift" id="gift" aria-labelledby="gift-title">
+    <div class="container gift-grid">
+      <div class="reveal">
+        <span class="section-num">03 — GIFT</span>
+        <h2 class="display" id="gift-title">Gift boxes,<br>picked with care.</h2>
+        <p class="lead">A whole season of sunshine, packed into one box. Wrapped by hand, so the first thing they notice is how good it smells when they open it.</p>
+
+        <ul class="gift-list">
+          <li class="gift-item">
+            <h3>Sunridge Box</h3>
+            <p class="gift-desc">12 apples · handwritten card · paper-cushion packing</p>
+            <span class="gift-price">$59<small>11 lb box</small></span>
+          </li>
+          <li class="gift-item">
+            <h3>Ridge Box</h3>
+            <p class="gift-desc">8 extra-fancy apples · 1 jar apple syrup · handwritten card</p>
+            <span class="gift-price">$89<small>premium wrap</small></span>
+          </li>
+          <li class="gift-item">
+            <h3>Corporate &amp; Bulk Gifts</h3>
+            <p class="gift-desc">Custom boxes to your count and budget. Logo and message cards available.</p>
+            <span class="gift-price">Ask us<small>20 boxes min.</small></span>
+          </li>
+        </ul>
+
+        <div class="gift-actions">
+          <a class="btn btn-light" href="https://shop.sunridgefarm.example/collections/gift-boxes" data-demo-link data-demo-msg="Sample shop link — swap in your own gift-box URL (see README-EN.md).">Order Gift Boxes <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline-light" href="#contact">Corporate Orders</a>
+        </div>
+      </div>
+
+      <div class="gift-art reveal">
+        <div class="gift-art-frame">
+          <svg viewBox="0 0 520 520" role="img" aria-label="Illustration of a gift box filled with apples">
+            <defs>
+              <radialGradient id="gApple" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D65E41"/><stop offset=".55" stop-color="#B23B2A"/><stop offset="1" stop-color="#7D2218"/></radialGradient>
+              <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B6450"/><stop offset="1" stop-color="#294A39"/></linearGradient>
+            </defs>
+            <rect width="520" height="520" fill="none"/>
+            <circle cx="260" cy="238" r="176" fill="#C79A4F" opacity=".12"/>
+            <circle cx="260" cy="238" r="130" fill="#C79A4F" opacity=".08"/>
+            <!-- Box body -->
+            <rect x="106" y="272" width="308" height="168" rx="6" fill="url(#gBox)" stroke="#C79A4F" stroke-opacity=".55" stroke-width="1.5"/>
+            <rect x="106" y="272" width="308" height="36" rx="6" fill="#345946"/>
+            <!-- Ribbon -->
+            <rect x="244" y="272" width="32" height="168" fill="#C79A4F" opacity=".9"/>
+            <path d="M260 214 c-34-38-72-22-62 8 c8 24 40 24 62 8 c22 16 54 16 62-8 c10-30-28-46-62-8Z" fill="none" stroke="#E2C083" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Apples -->
+            <g>
+              <circle cx="188" cy="232" r="50" fill="url(#gApple)"/>
+              <ellipse cx="172" cy="214" rx="12" ry="19" fill="#F8DCC8" opacity=".22" transform="rotate(-18 172 214)"/>
+              <path d="M188 184 c1-11 7-19 15-24" stroke="#E7D9BE" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              <path d="M198 172 c8-10 22-11 31-6 c-6 11-20 14-31 6Z" fill="#7C9A6E"/>
+            </g>
+            <g>
+              <circle cx="330" cy="240" r="46" fill="url(#gApple)"/>
+              <ellipse cx="316" cy="224" rx="11" ry="17" fill="#F8DCC8" opacity=".22" transform="rotate(-18 316 224)"/>
+              <path d="M330 196 c1-10 6-17 13-21" stroke="#E7D9BE" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <path d="M339 186 c7-9 20-10 28-5 c-5 10-18 12-28 5Z" fill="#7C9A6E"/>
+            </g>
+            <g>
+              <circle cx="260" cy="262" r="40" fill="url(#gApple)"/>
+              <ellipse cx="250" cy="250" rx="9" ry="14" fill="#F8DCC8" opacity=".2" transform="rotate(-18 250 250)"/>
+            </g>
+            <!-- Card -->
+            <g transform="translate(366 380) rotate(6)">
+              <rect width="98" height="60" rx="3" fill="#F5EFE3"/>
+              <path d="M12 16 H70 M12 28 H86 M12 40 H62" stroke="#21402F" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="80" cy="44" r="5" fill="#B23B2A" opacity=".8"/>
+            </g>
+            <text x="150" y="360" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="18" fill="#E2C083">Sunridge</text>
+            <text x="150" y="380" font-family="Inter, sans-serif" font-size="8" fill="#E2C083" opacity=".7" letter-spacing="1.8">HUDSON VALLEY</text>
+          </svg>
+        </div>
+        <span class="gift-stamp">Sunridge Gift Box · No. 01</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 Visit & Subscribe ============ -->
+  <section class="section experience" id="experience" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="text">
+          <span class="section-num">04 — EXPERIENCE</span>
+          <h2 class="display" id="exp-title">Come to the orchard,<br>or let each season come to you.</h2>
+        </div>
+        <p class="lead">Two ways to experience Sunridge. A farm day or a four-season crate — both start with one quick message.</p>
+      </div>
+
+      <div class="exp-grid">
+        <article class="exp-card reveal">
+          <div class="exp-top">
+            <svg class="exp-icon" aria-hidden="true"><use href="#i-sprout"/></svg>
+            <span class="exp-type">Farm Experience</span>
+          </div>
+          <h3>A Day in the Orchard</h3>
+          <p>In spring, help with pollination and thinning; in autumn, pick your own apples and pack a box to take home. About two hours, guided by the grower.</p>
+          <ul class="exp-meta"><li>April · October dates</li><li>2 hours · 12 guests per session</li><li>Families welcome</li></ul>
+          <div class="exp-foot">
+            <span class="price">$35<small> / person · tasting included</small></span>
+            <a class="product-link" href="https://book.sunridgefarm.example/orchard-day" data-demo-link data-demo-msg="Sample booking link — swap in your own booking URL (see README-EN.md).">Book a Farm Day <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="exp-card reveal">
+          <div class="exp-top">
+            <svg class="exp-icon" aria-hidden="true"><use href="#i-jar"/></svg>
+            <span class="exp-type">Seasonal Subscription</span>
+          </div>
+          <h3>Four Seasons Crate</h3>
+          <p>Spring brings apple-blossom tea and syrup; summer, green apples and a syrup-making kit; autumn, fresh Honeycrisp; winter, Fuji and apple butter. A different box every season.</p>
+          <ul class="exp-meta"><li>4 boxes a year (Mar · Jun · Sep · Dec)</li><li>$39 per box</li><li>Cancel anytime</li></ul>
+          <div class="exp-foot">
+            <span class="price">$39<small> / box</small></span>
+            <a class="product-link" href="https://book.sunridgefarm.example/four-seasons" data-demo-link data-demo-msg="Sample subscription link — swap in your own URL (see README-EN.md).">Start Subscription <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-grid" id="contact">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 class="display">Questions?<br>We're happy to help.</h2>
+          <p class="lead">Orders, gift boxes, farm visits, subscriptions — leave us a note and we'll reply within one business day.</p>
+          <ul class="contact-list">
+            <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Where to find us</strong><span>12 Sunridge Lane, Hudson Valley, NY 12501 (sample address)</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><div><strong>Farm stand hours</strong><span>Mon–Sat 9:00–18:00 · Closed Sunday</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-phone"/></svg><div><strong>Call or text</strong><span>(845) 555-0100 (sample number)</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-mail"/></svg><div><strong>Email</strong><span>hello@sunridgefarm.example</span></div></li>
+          </ul>
+          <!-- REPLACE: your phone / SMS / WhatsApp link -->
+          <a class="btn btn-apple" href="sms:+18455550100" data-demo-link data-demo-msg="Sample number — swap in your own phone or SMS link, then remove data-demo-link (see README-EN.md).">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>
+            Text Us
+          </a>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Leave a Message</h3>
+          <p class="form-lead">Fill in the fields below and we'll get back to you shortly. Fields marked <span aria-hidden="true">*</span> are required.</p>
+          <!-- DEMO FORM: works on this page as a preview. To go live, connect Formspree or Netlify Forms (see README-EN.md). -->
+          <form class="form-grid" id="inquiry-form" novalidate>
+            <div class="field">
+              <label for="f-name">Name <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(845) 555-0100" required>
+            </div>
+            <div class="field">
+              <label for="f-type">Inquiry type <span class="req">*</span></label>
+              <select id="f-type" name="type" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Seasonal fruit order</option>
+                <option>Gift box · bulk order</option>
+                <option>Farm day booking</option>
+                <option>Four Seasons crate subscription</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-date">Preferred date (optional)</label>
+              <input id="f-date" name="date" type="date">
+            </div>
+            <div class="field full">
+              <label for="f-msg">Message <span class="req">*</span></label>
+              <textarea id="f-msg" name="message" placeholder="Tell us what you're looking for — varieties, quantities, dates, anything helps." required></textarea>
+            </div>
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>I agree to the collection and use of my name and phone number to answer this inquiry. Details are deleted once the conversation is complete. (Sample consent text)</span>
+            </label>
+            <div class="form-actions">
+              <span class="form-note">This form runs as a front-end demo.<br>Connect Formspree or Netlify Forms to receive real messages — see README-EN.md.</span>
+              <button class="btn btn-primary" type="submit">Send Message <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </form>
+          <div class="form-success" id="inquiry-success" role="status" aria-live="polite">
+            <strong>Thanks — your message has been recorded.</strong>
+            <p id="inquiry-success-text">We've got your details. Expect a reply within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg width="30" height="34" aria-hidden="true"><use href="#i-apple-mark"/></svg>
+          <strong>Sunridge Farm</strong>
+        </div>
+        <p>Third-generation apple growers on a Hudson Valley ridge. We pack a year of sunshine and ship it at its freshest.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer menu">
+        <a href="#story">Story</a>
+        <a href="#products">Seasonal</a>
+        <a href="#gift">Gift Boxes</a>
+        <a href="#experience">Visit &amp; Subscribe</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-info">
+      <span>Sunridge Farm (sample business) · Owner Daniel Hale · EIN 00-0000000 · 12 Sunridge Lane, Hudson Valley, NY 12501</span>
+      <span>Hours Mon–Sat 9:00–18:00 · Closed Sunday · hello@sunridgefarm.example</span>
+      <span>Fonts Fraunces &amp; Inter (SIL Open Font License 1.1) · All illustrations are hand-built SVG made for this page.</span>
+      <span class="sample-note">This is a template demo page. The farm, people, prices and contact details are examples only.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  /* Header scroll state */
+  var header = document.querySelector(".site-header");
+  function onScroll(){
+    if(!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Mobile menu toggle */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if(toggle && nav){
+    toggle.addEventListener("click", function(){
+      var open = header.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    nav.addEventListener("click", function(e){
+      if(e.target.closest("a")){
+        header.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+      }
+    });
+  }
+
+  /* Scroll reveal (IntersectionObserver) */
+  var reveals = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("is-visible"); });
+  }else{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3800);
+  }
+
+  /* Demo links: any https link that is not a .example placeholder opens normally.
+     Paste your real URL and remove data-demo-link to make a button live. */
+  var DEMO_MSG = "Sample link — swap in your own URL and remove data-demo-link (see README-EN.md).";
+  document.querySelectorAll("[data-demo-link]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      var href = el.getAttribute("href") || "";
+      var isLiveWeb = /^https?:/i.test(href) && href.indexOf(".example") === -1;
+      if(el.tagName === "A" && isLiveWeb) return;
+      e.preventDefault();
+      showToast(el.getAttribute("data-demo-msg") || DEMO_MSG);
+    });
+  });
+
+  /* Inquiry form (demo submit) */
+  var form = document.getElementById("inquiry-form");
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      var name = form.elements.name.value.trim();
+      var type = form.elements.type.value;
+      var success = document.getElementById("inquiry-success");
+      var text = document.getElementById("inquiry-success-text");
+      text.textContent = name + ", your inquiry about \"" + type + "\" has been received. We'll review it and get back to you within one business day. (Demo page — nothing was actually sent.)";
+      form.style.display = "none";
+      success.style.display = "block";
+      success.scrollIntoView({behavior:"smooth", block:"center"});
+      showToast("Demo message received.");
+    });
+  }
+})();
+</script>
+<a class="demo-cta" href="https://4489893216993.gumroad.com/?utm_source=demo&utm_medium=live_demo&utm_campaign=sunridge_warmth" target="_blank" rel="noopener" aria-label="More templates on Gumroad">More templates</a></body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four Seed Farm — 3D Fruit Farm Homepage</title>
+<meta name="description" content="Scroll and the 3D fruit rolls in, then splits in half. Strawberries, tomatoes, peaches and apples, one for every season, each with its own background color — a fictional farm made as a website example.">
+<meta property="og:title" content="Four Seed Farm — 3D Fruit Farm Homepage">
+<meta property="og:description" content="Scroll down and the fruit rolls in and splits in half. Strawberries, tomatoes, peaches and apples, one for every season.">
+<meta name="theme-color" content="#0F3B2A">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="font/gasoek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>.demo-cta{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;background:#0f3f45;color:#fff;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(9,43,48,.28);letter-spacing:.01em;opacity:.94;transition:transform .15s ease,opacity .15s ease}.demo-cta:hover{opacity:1;transform:translateY(-1px)}.demo-cta:focus-visible{outline:3px solid #f0ab84;outline-offset:2px}@media(max-width:860px){.demo-cta{right:12px;bottom:14px;padding:8px 13px;font-size:12.5px}}</style></head>
+<body>
+<a class="skip" href="#visit">Skip to ordering and visit details</a>
+
+<header id="nav">
+  <a class="logo" href="#top">Four Seed Farm</a><span class="tag">Demo</span>
+  <nav aria-label="Main menu"><a href="#straw">Fruit</a><a href="#year">Season calendar</a><a href="#end">Order &amp; visits</a><a href="#visit">Find us</a></nav>
+  <a class="btn small" data-link="store" href="#end">Shop online</a>
+</header>
+
+<main>
+  <section class="s" id="top" data-k="hero" aria-label="Welcome">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p hero" data-t="-9,-8,99,99">
+      <h1>One fruit per season, <br>four in all</h1>
+      <p>From winter strawberries to autumn apples — scroll down to meet each one.</p>
+    </div>
+  </section>
+
+  <section class="s" id="straw" data-k="straw" aria-label="Strawberry">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p a" data-t=".2,.5,1.28,1.46">
+      <h2><span class="vh">Strawberry</span>December to April</h2>
+      <p>Cold ripens them slowly, so the sweetness builds. In winter we wait two months after bloom before picking.</p>
+    </div>
+    <div class="p b" data-t="1.62,1.95,99,99">
+      <p class="when"><b>Strawberry</b> December to April</p>
+      <h3>Seolhyang, red to the core</h3>
+      <dl><dt>Taste</dt><dd>Juicy, with almost no tartness</dd><dt>Wash</dt><dd>Cap on, rinse under running water for 30 seconds</dd><dt>Storage</dt><dd>Fridge at 34–41°F (1–5°C), cap on</dd><dt>Price</dt><dd>$22 per 2 lb box</dd></dl>
+    </div>
+  </section>
+
+  <section class="s" id="tomato" data-k="tomato" aria-label="Tomato">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p a" data-t=".2,.5,1.28,1.46">
+      <h2><span class="vh">Tomato</span>May to mid-July</h2>
+      <p>Left on the vine to turn red all the way through, then packed the same day they are picked.</p>
+    </div>
+    <div class="p b" data-t="1.62,1.95,99,99">
+      <p class="when"><b>Tomato</b> May to mid-July</p>
+      <h3>Vine-ripened, seed to skin</h3>
+      <dl><dt>Taste</dt><dd>Tangy first, then sweet</dd><dt>Serving</dt><dd>Lovely lightly sauteed in olive oil</dd><dt>Storage</dt><dd>Keep away from cucumbers and kiwis</dd><dt>Price</dt><dd>$16 per 3 lb box</dd></dl>
+    </div>
+  </section>
+
+  <section class="s" id="peach" data-k="peach" aria-label="Peach">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p a" data-t=".2,.5,1.28,1.46">
+      <h2><span class="vh">Peach</span>Mid-July to mid-September</h2>
+      <p>We bag each peach by hand and pick the ones that feel ripe first.</p>
+    </div>
+    <div class="p b" data-t="1.62,1.95,99,99">
+      <p class="when"><b>Peach</b> Mid-July to mid-September</p>
+      <h3>Yellow peach, stained red at the pit</h3>
+      <dl><dt>Taste</dt><dd>Soft and deeply fragrant</dd><dt>Serving</dt><dd>Chill an hour or two before eating</dd><dt>Storage</dt><dd>Wrap each one, fridge at 41–46°F (5–8°C)</dd><dt>Price</dt><dd>$26 per 4 lb box</dd></dl>
+    </div>
+  </section>
+
+  <section class="s" id="apple" data-k="apple" aria-label="Apple">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p a" data-t=".2,.5,1.28,1.46">
+      <h2><span class="vh">Apple</span>Mid-September to November</h2>
+      <p>Cool nights bring out the red stripes in the skin. We pick the evenly colored ones first.</p>
+    </div>
+    <div class="p b" data-t="1.62,1.95,99,99">
+      <p class="when"><b>Apple</b> Mid-September to November</p>
+      <h3>Snaps clean in one bite</h3>
+      <dl><dt>Taste</dt><dd>Crisp, tart and sweet</dd><dt>Serving</dt><dd>Rinse well and eat skin-on</dd><dt>Storage</dt><dd>Bag it, keep apart from other fruit, refrigerate</dd><dt>Price</dt><dd>$18 per 5 lb bag</dd></dl>
+    </div>
+  </section>
+
+  <section class="s" id="year" data-k="year" aria-label="Season calendar">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p year" data-t=".1,.45,99,99">
+      <h2>Twelve months, not one left empty</h2>
+      <ul><li><b>Strawberry</b> Dec–Apr</li><li><b>Tomato</b> May–mid-Jul</li><li><b>Peach</b> mid-Jul–mid-Sep</li><li><b>Apple</b> mid-Sep–Nov</li></ul>
+    </div>
+  </section>
+
+  <section class="s" id="end" data-k="end" aria-label="Order and visits">
+    <canvas aria-hidden="true"></canvas><span class="load" hidden>Loading fruit...</span>
+    <div class="p end" data-t=".1,.45,99,99">
+      <h2>This season's fruit is<br>in our online shop</h2>
+      <p>Order online for delivery, or book a picking visit right here on the site.</p>
+      <div class="go"><a class="btn big" data-link="store" href="#end">Order from the online shop</a><a class="btn big line" data-link="visit" href="#end">Book a picking visit</a></div>
+      <p class="note" role="status" hidden>This is a demo site, so the buttons do not lead to a real shop yet. Point them to your own farm's store when you build it.</p>
+    </div>
+  </section>
+
+<section id="visit">
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <details open><summary>When will my order arrive?</summary><p>Picked in the morning, shipped that afternoon, and usually delivered the next day. We never ship fruit that is out of season.</p></details>
+    <details><summary>Can anyone join a picking visit?</summary><p>Yes, children are welcome too. Each fruit has its own picking window, so choose an open date on the booking page.</p></details>
+    <details><summary>Can I send a box as a gift?</summary><p>Yes. Choose gift wrapping at checkout and enter the recipient's address.</p></details>
+  </div>
+  <div class="map">
+    <h2>Visit the farm</h2>
+    <p class="addr">4 Orchard Lane, Cedar Valley, OR 97000</p>
+    <dl><dt>Hours</dt><dd>Tuesday to Sunday, 10 am to 5 pm</dd><dt>By car</dt><dd>Up to twelve cars fit in the farmyard</dd><dt>On foot</dt><dd>8 minutes from the Cedar Valley Post Office stop</dd></dl>
+  </div>
+  <footer><b>Four Seed Farm</b><p>A fictional farm made as a website example. The name, address and details are not real.</p></footer>
+</section>
+</main>
+<script src="scene.js"></script>
+<script src="play.js"></script>
+<a class="demo-cta" href="https://4489893216993.gumroad.com/l/four-seed-farm-3d?utm_source=demo&utm_medium=live_demo&utm_campaign=four_seed_farm" target="_blank" rel="noopener" aria-label="Get Template ($39) on Gumroad">Get Template ($39)</a></body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko" data-booking="on">
+<head>
+<meta charset="utf-8">
+<title>열두이랑농장 사계절 수확 체험</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="1월 딸기부터 11월 사과까지, 달을 고르면 그때 딸 수 있는 것과 요금을 보여 드려요.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e0ec86">
+<meta property="og:title" content="열두이랑농장 사계절 수확 체험">
+<meta property="og:description" content="1월 딸기부터 11월 사과까지, 달을 고르면 그때 딸 수 있는 것과 요금을 보여 드려요.">
+<meta property="og:image" content="https://kosj7867-arch.github.io/alder-web-studio/farm-samples/standard/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="sample">예시 화면입니다. 농장 이름과 내용은 지어냈어요.</p>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">열두이랑농장</a>
+  <nav aria-label="메뉴"><a href="index.html" aria-current=page>체험 달력</a><a href="group.html">단체 예약</a><a href="guide.html">이용 안내</a></nav>
+</div></header>
+
+<main>
+<div class="ask"><div class="wrap"><h1>몇 월에 오세요?</h1><p>달을 누르면 그때 딸 수 있는 것을 보여 드려요.</p></div></div>
+<div class="field" role="group" aria-label="달 고르기">
+  <div class="plot w5"><img src="img/berry.webp" width="1200" height="900" alt="딸기 하우스에 줄지어 달린 딸기"><span class="crop">딸기</span><div class="rows"><button type="button" data-m="1" aria-pressed="true">1월</button><button type="button" data-m="2" aria-pressed="false">2월</button><button type="button" data-m="3" aria-pressed="false">3월</button><button type="button" data-m="4" aria-pressed="false">4월</button><button type="button" data-m="5" aria-pressed="false">5월</button></div></div>
+  <div class="plot "><img src="img/tomato.webp" width="1000" height="780" alt="온실에 달린 방울토마토"><span class="crop">방울토마토</span><div class="rows"><button type="button" data-m="6" aria-pressed="false">6월</button><button type="button" data-m="7" aria-pressed="false">7월</button><button type="button" data-m="8" aria-pressed="false">8월</button></div></div>
+  <div class="plot "><img src="img/apple.webp" width="1000" height="720" alt="빨간 사과가 달린 과수원"><span class="crop">사과</span><div class="rows"><button type="button" data-m="9" aria-pressed="false">9월</button><button type="button" data-m="10" aria-pressed="false">10월</button><button type="button" data-m="11" aria-pressed="false">11월</button></div></div>
+  <div class="plot w1"><img src="img/flower.webp" width="640" height="585" alt="하얀 딸기꽃"><span class="crop">쉼</span><div class="rows"><button type="button" data-m="12" aria-pressed="false">12월</button></div></div>
+</div>
+
+<section class="pick" id="pick" aria-live="polite"><div class="wrap">
+  <p class="m" data-f="m">1월</p>
+  <div><h2 data-f="t">딸기 따기</h2><p class="say" data-f="say">눈 오는 날에도 하우스 안에서 따요.</p></div>
+  <div>
+    <dl><div><dt>담아 가요</dt><dd data-f="take">500g</dd></div><div><dt>걸리는 시간</dt><dd data-f="time">1시간</dd></div><div><dt>한 사람</dt><dd data-f="won">18,000원</dd></div></dl>
+    <a class="btn bk" data-say="book" href="#notice">네이버로 예약하기</a><a class="btn nobk" data-say="call" href="#notice">전화로 예약하기</a>
+  </div>
+</div></section>
+
+<section class="diff" id="diff"><div class="wrap">
+  <h2>철마다 이렇게 달라요</h2>
+  <table>
+    <thead><tr><td></td><th scope="col" class="c1">딸기</th><th scope="col" class="c2">방울 토마토</th><th scope="col" class="c3">사과</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">언제</th><td>1월~5월</td><td>6월~8월</td><td>9월~11월</td></tr>
+      <tr><th scope="row">어디서</th><td>하우스 안</td><td>하우스 안</td><td>산 밑 과수원</td></tr>
+      <tr><th scope="row">담아 가요</th><td>500g</td><td>700g</td><td>2kg</td></tr>
+      <tr><th scope="row">만들기</th><td>딸기잼</td><td>토마토 피자</td><td>사과잼</td></tr>
+      <tr><th scope="row">비 오면</th><td>그대로 해요</td><td>그대로 해요</td><td>날짜를 바꿔요</td></tr>
+      <tr class="sum"><th scope="row">한 사람</th><td>18,000원</td><td>12,000원</td><td>20,000원</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="pics" id="pics">
+  <div class="wrap"><h2>밭에서 이런 걸 해요</h2><p>농장 사진으로 바꿔 넣는 자리예요.</p></div>
+  <div class="rail" tabindex="0" role="group" aria-label="체험 사진">
+    <figure><img src="img/g-tree.webp" width="640" height="820" alt="나무 아래 사과가 가득 담긴 바구니" loading="lazy"><figcaption>나무 밑에서 바로 바구니에 담아요</figcaption></figure>
+    <figure><img src="img/g-basket.webp" width="700" height="640" alt="바구니에 담은 딸기" loading="lazy"><figcaption>딸기는 꼭지째 담아요</figcaption></figure>
+    <figure><img src="img/g-jam.webp" width="700" height="640" alt="빵에 바른 딸기잼" loading="lazy"><figcaption>딴 딸기로 잼을 만들어요</figcaption></figure>
+    <figure><img src="img/g-plum.webp" width="900" height="597" alt="주황색으로 익어 가는 대추방울토마토" loading="lazy"><figcaption>토마토는 주황빛일 때부터 따요</figcaption></figure>
+    <figure><img src="img/g-barrel.webp" width="1000" height="662" alt="나무통에 가득한 빨간 사과" loading="lazy"><figcaption>가을에는 사과를 따요</figcaption></figure>
+  </div>
+</section>
+
+<section class="come" aria-label="예약 안내">
+  <div class="fam"><h2>가족끼리 오세요</h2><p><span class="bk">네이버에서 </span>날짜와 인원만 정하면 예약돼요.</p><a class="btn bk" data-say="book" href="#notice">네이버로 예약하기</a><a class="btn nobk" data-say="call" href="#notice">전화로 예약하기</a></div>
+  <div class="grp"><h2>스무 명이 넘어요</h2><p>어린이집, 학교, 회사 모임은 인원에 맞춰 따로 시간을 비워 드려요.</p><a class="btn lime" href="group.html">단체 예약 보기</a></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><b>열두이랑농장</b><p>충북 예시군 이랑면 열두길 12<br>010-0000-0000</p></div>
+  <p class="small">홈페이지 예시로 지어낸 농장이에요. 요금, 시간, 주소, 전화번호는 실제가 아니에요. 사진은 무료 사진이고, 만들 때 농장 사진으로 바꿔요.</p>
+</div></footer>
+<p id="notice" role="status" hidden></p>
+<script src="main.js"></script>
+</body>
+</html>

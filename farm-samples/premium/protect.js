@@ -3,6 +3,6 @@
   const stop = e => e.preventDefault();
   document.addEventListener('contextmenu', stop);
   document.addEventListener('dragstart', stop);
-  const mark = () => document.querySelectorAll('img,canvas').forEach(el => { el.draggable = false; el.setAttribute('draggable', 'false'); });
+  const mark = () => document.querySelectorAll('img,canvas,video').forEach(el => { el.draggable = false; el.setAttribute('draggable', 'false'); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
 }
